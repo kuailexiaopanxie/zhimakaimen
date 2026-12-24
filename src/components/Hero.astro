@@ -1,0 +1,686 @@
+---
+import { SITE } from '@data/site';
+import { PLATFORMS } from '@data/platforms';
+import { getAvailablePlatformCount, LATEST_RELEASE } from '@data/downloads';
+
+const availableCount = getAvailablePlatformCount();
+---
+
+<section class="hero">
+  <div class="hero-ambient" aria-hidden="true"></div>
+  <div class="container hero-container">
+    <div class="hero-copy">
+      <div class="hero-kicker">
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>{SITE.heroEnTagline}</span>
+        <span class="kicker-divider" aria-hidden="true">·</span>
+        <span>macOS · Windows · iOS · Android</span>
+      </div>
+
+      <h1 class="hero-title">{SITE.heroTitle}</h1>
+      <p class="hero-subtitle">{SITE.heroSubtitle}</p>
+
+      <div class="hero-actions">
+        <a href="/download" class="btn btn-primary btn-lg">
+          <span>下载体验</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2.5v8m0 0L4.75 7.25M8 10.5l3.25-3.25M3 13h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <a href="/product" class="btn btn-secondary btn-lg">
+          <span>了解产品</span>
+        </a>
+      </div>
+
+      <p class="hero-release-note">
+        当前最新公开版本 <strong>v{LATEST_RELEASE.latestVersion}</strong>：{availableCount} / {PLATFORMS.length} 个平台已提供真实安装包，iOS 伴侣端测试筹备中
+      </p>
+    </div>
+
+    <!-- Four-Device Spatial Ecosystem Stage -->
+    <div class="hero-stage-shell" data-hero-stage data-state="near">
+      <div class="stage-topbar">
+        <div class="stage-status-readout">
+          <span class="stage-pulse" aria-hidden="true"></span>
+          <span class="stage-status-label" data-stage-label>
+            近场加密连接中 · 蓝牙心跳正常 · 电脑已解锁
+          </span>
+        </div>
+        <div class="stage-controls" role="group" aria-label="模拟设备离开与靠近状态">
+          <button type="button" class="stage-pill is-active" data-set-state="near" aria-pressed="true">
+            在工位 · 近场连接
+          </button>
+          <button type="button" class="stage-pill" data-set-state="away" aria-pressed="false">
+            起身离开 · 自动守护
+          </button>
+        </div>
+      </div>
+
+      <div class="stage-canvas">
+        <svg
+          class="ecosystem-svg"
+          viewBox="0 0 1040 460"
+          fill="none"
+          role="img"
+          aria-label="芝麻开门跨平台设备互联示意：一台 MacBook 笔记本、一台 Windows 笔记本、一台 iPhone 与一台 Android 手机通过低功耗蓝牙加密信号彼此连接守护"
+        >
+          <defs>
+            <radialGradient id="stageGlow" cx="50%" cy="54%" r="48%">
+              <stop offset="0%" stop-color="#0066CC" stop-opacity="0.11" />
+              <stop offset="55%" stop-color="#18864B" stop-opacity="0.04" />
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="macBody" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F1F2F6" />
+              <stop offset="100%" stop-color="#DCDFE6" />
+            </linearGradient>
+            <linearGradient id="winBody" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E7EAF0" />
+              <stop offset="100%" stop-color="#CDD3DE" />
+            </linearGradient>
+            <linearGradient id="screenNearLeft" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F7FAFF" />
+              <stop offset="100%" stop-color="#EBF2FC" />
+            </linearGradient>
+            <linearGradient id="screenNearRight" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F6F8FC" />
+              <stop offset="100%" stop-color="#EAEFF8" />
+            </linearGradient>
+            <linearGradient id="arcGradLeft" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#0066CC" stop-opacity="0.72" />
+              <stop offset="100%" stop-color="#18864B" stop-opacity="0.55" />
+            </linearGradient>
+            <linearGradient id="arcGradRight" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stop-color="#0066CC" stop-opacity="0.72" />
+              <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.55" />
+            </linearGradient>
+            <filter id="deviceShadow" x="-15%" y="-15%" width="130%" height="145%">
+              <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.08" />
+            </filter>
+          </defs>
+
+          <!-- Ambient Studio Light & Subtle Coordinate Grid -->
+          <rect x="0" y="0" width="1040" height="460" fill="url(#stageGlow)" />
+          <g class="radar-rings" stroke="#1D1D1F" stroke-opacity="0.06">
+            <circle cx="520" cy="252" r="88" stroke-dasharray="3 5" />
+            <circle cx="520" cy="252" r="154" />
+            <circle cx="520" cy="252" r="228" stroke-dasharray="2 6" />
+            <circle cx="520" cy="252" r="310" stroke-opacity="0.04" />
+          </g>
+
+          <!-- Active Signal Ripples -->
+          <g class="signal-ripples">
+            <circle class="ripple ripple-1" cx="520" cy="252" r="64" stroke="#0066CC" stroke-width="1.2" />
+            <circle class="ripple ripple-2" cx="520" cy="252" r="64" stroke="#18864B" stroke-width="1.2" />
+          </g>
+
+          <!-- Encrypted BLE Connection Arcs -->
+          <g class="connection-arcs" stroke-linecap="round">
+            <!-- iPhone -> MacBook -->
+            <path class="arc-base" d="M446 318 C 360 318, 286 274, 248 228" stroke="url(#arcGradLeft)" stroke-width="1.8" />
+            <path class="arc-flow" d="M446 318 C 360 318, 286 274, 248 228" stroke="#18864B" stroke-width="2.2" stroke-dasharray="8 26" />
+
+            <!-- iPhone -> Windows -->
+            <path class="arc-base arc-secondary" d="M482 292 C 555 245, 650 242, 745 215" stroke="url(#arcGradRight)" stroke-width="1.4" stroke-opacity="0.55" />
+
+            <!-- Android -> Windows -->
+            <path class="arc-base" d="M594 318 C 680 318, 754 274, 792 228" stroke="url(#arcGradRight)" stroke-width="1.8" />
+            <path class="arc-flow arc-flow-delay" d="M594 318 C 680 318, 754 274, 792 228" stroke="#0066CC" stroke-width="2.2" stroke-dasharray="8 26" />
+
+            <!-- Android -> MacBook -->
+            <path class="arc-base arc-secondary" d="M558 292 C 485 245, 390 242, 295 215" stroke="url(#arcGradLeft)" stroke-width="1.4" stroke-opacity="0.55" />
+          </g>
+
+          <!-- Center Protocol Nexus Pill -->
+          <g class="nexus-badge" transform="translate(520 222)">
+            <rect x="-78" y="-17" width="156" height="34" rx="17" fill="#FFFFFF" stroke="#E4E6EC" stroke-width="1.2" />
+            <circle class="nexus-dot" cx="-58" cy="0" r="4" fill="#18864B" />
+            <text x="8" y="4.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1D1D1F" letter-spacing="0.02em">
+              BLE 加密近场协同
+            </text>
+          </g>
+
+          <!-- ==================== DEVICE 1: MacBook Silhouette (Left) ==================== -->
+          <g class="device device-mac" transform="translate(64 46)" filter="url(#deviceShadow)">
+            <!-- Lid Outer Chassis -->
+            <rect x="26" y="0" width="276" height="176" rx="13" fill="#1E2024" stroke="#343840" stroke-width="1.2" />
+            <!-- Screen Area -->
+            <rect class="laptop-screen" x="34" y="8" width="260" height="160" rx="7" fill="url(#screenNearLeft)" />
+            <!-- Subtle Camera Notch -->
+            <path d="M144 8 H184 V14 C184 16.2 182.2 18 180 18 H148 C145.8 18 144 16.2 144 14 V8 Z" fill="#1E2024" />
+            <!-- macOS Menu Bar Strip -->
+            <rect x="34" y="8" width="260" height="16" rx="3" fill="#FFFFFF" fill-opacity="0.72" />
+            <circle cx="46" cy="16" r="2.2" fill="#94A3B8" />
+            <rect x="54" y="14.5" width="20" height="3" rx="1.5" fill="#CBD5E1" />
+            <rect x="79" y="14.5" width="14" height="3" rx="1.5" fill="#CBD5E1" />
+            <!-- Menu bar right status pill -->
+            <circle class="status-dot-mac" cx="272" cy="16" r="3" fill="#18864B" />
+            <rect x="242" y="14.2" width="23" height="3.6" rx="1.8" fill="#1D1D1F" fill-opacity="0.7" />
+
+            <!-- Screen Inner Content: Near State -->
+            <g class="screen-near">
+              <rect x="58" y="42" width="212" height="96" rx="11" fill="#FFFFFF" fill-opacity="0.92" stroke="#E2E8F0" stroke-width="1" />
+              <!-- Mini Arched Door Icon (Open) -->
+              <g transform="translate(74 58) scale(0.42)">
+                <line x1="9" y1="23.5" x2="15.5" y2="26.5" stroke="#18864B" stroke-width="4" stroke-linecap="round" />
+                <line x1="7.5" y1="33.5" x2="15" y2="32" stroke="#18864B" stroke-width="4" stroke-linecap="round" />
+                <path d="M21 49.5V23.5C21 14.8 27.6 10.8 35.2 11.9C39.2 12.5 42.6 14.3 45 16.8" stroke="#1D1D1F" stroke-width="5" stroke-linecap="round" />
+                <path d="M35.5 19.2C35.5 17.6 36.5 16.2 38 15.6L50 11.2C52.4 10.3 55 12.1 55 14.7V47.3C55 48.9 54 50.3 52.5 50.9L40.5 55.3C38.1 56.2 35.5 54.4 35.5 51.8V19.2Z" fill="#1D1D1F" />
+                <circle cx="41.5" cy="34.5" r="3" fill="#FFFFFF" />
+              </g>
+              <text x="112" y="72" font-size="12" font-weight="650" fill="#1D1D1F">macOS · 芝麻开门</text>
+              <text x="112" y="88" font-size="10.2" fill="#18864B" font-weight="550">近场已连接 · 守护开启</text>
+              <!-- Signal Strength Bars -->
+              <rect x="74" y="108" width="180" height="6" rx="3" fill="#EEF2F6" />
+              <rect x="74" y="108" width="138" height="6" rx="3" fill="#18864B" />
+              <text x="74" y="127" font-size="9.2" fill="#6E6E73">信号稳定 · 正在工作</text>
+            </g>
+
+            <!-- Screen Inner Content: Away State (Locked) -->
+            <g class="screen-away">
+              <rect x="34" y="8" width="260" height="160" rx="7" fill="#111318" />
+              <g transform="translate(148 52)">
+                <rect x="0" y="14" width="32" height="24" rx="6" fill="#222630" stroke="#475569" stroke-width="1.4" />
+                <path d="M8 14 V10 C8 5.6 11.6 2 16 2 C20.4 2 24 5.6 24 10 V14" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" />
+                <circle cx="16" cy="25" r="2.6" fill="#60A5FA" />
+              </g>
+              <text x="164" y="114" text-anchor="middle" font-size="12" font-weight="600" fill="#F5F5F7">离开自动锁屏</text>
+              <text x="164" y="131" text-anchor="middle" font-size="10" fill="#94A3B8">等待随身钥匙靠近唤醒</text>
+            </g>
+
+            <!-- Aluminum Base Deck -->
+            <path d="M4 176 H324 C326 176 328 178 327 180 L321 187 C319 189 315 190 310 190 H18 C13 190 9 189 7 187 L1 180 C0 178 2 176 4 176 Z" fill="url(#macBody)" stroke="#C8CDD8" stroke-width="1" />
+            <rect x="138" y="176" width="52" height="4" rx="2" fill="#B8BFC9" />
+            <!-- Device Caption -->
+            <text x="164" y="212" text-anchor="middle" font-size="12" font-weight="600" fill="#1D1D1F">macOS 笔记本</text>
+          </g>
+
+          <!-- ==================== DEVICE 2: Windows Ultrabook Silhouette (Right) ==================== -->
+          <g class="device device-win" transform="translate(648 46)" filter="url(#deviceShadow)">
+            <!-- Slim Bezel Lid -->
+            <rect x="26" y="0" width="276" height="176" rx="8" fill="#191C22" stroke="#323741" stroke-width="1.2" />
+            <!-- Screen Area -->
+            <rect class="laptop-screen" x="33" y="7" width="262" height="162" rx="4" fill="url(#screenNearRight)" />
+            <!-- Tiny Top Camera Dot -->
+            <circle cx="164" cy="3.5" r="1.4" fill="#475569" />
+
+            <!-- Screen Inner Content: Near State -->
+            <g class="screen-near">
+              <rect x="58" y="34" width="212" height="96" rx="10" fill="#FFFFFF" fill-opacity="0.94" stroke="#E2E8F0" stroke-width="1" />
+              <g transform="translate(74 50) scale(0.42)">
+                <line x1="9" y1="23.5" x2="15.5" y2="26.5" stroke="#0066CC" stroke-width="4" stroke-linecap="round" />
+                <line x1="7.5" y1="33.5" x2="15" y2="32" stroke="#0066CC" stroke-width="4" stroke-linecap="round" />
+                <path d="M21 49.5V23.5C21 14.8 27.6 10.8 35.2 11.9C39.2 12.5 42.6 14.3 45 16.8" stroke="#1D1D1F" stroke-width="5" stroke-linecap="round" />
+                <path d="M35.5 19.2C35.5 17.6 36.5 16.2 38 15.6L50 11.2C52.4 10.3 55 12.1 55 14.7V47.3C55 48.9 54 50.3 52.5 50.9L40.5 55.3C38.1 56.2 35.5 54.4 35.5 51.8V19.2Z" fill="#1D1D1F" />
+                <circle cx="41.5" cy="34.5" r="3" fill="#FFFFFF" />
+              </g>
+              <text x="112" y="64" font-size="12" font-weight="650" fill="#1D1D1F">Windows · 芝麻开门</text>
+              <text x="112" y="80" font-size="10.2" fill="#0066CC" font-weight="550">近场守护就绪 · 模式 A/B</text>
+              <rect x="74" y="100" width="180" height="6" rx="3" fill="#EEF2F6" />
+              <rect x="74" y="100" width="148" height="6" rx="3" fill="#0066CC" />
+              <text x="74" y="119" font-size="9.2" fill="#6E6E73">支持合盖休眠与会议保护</text>
+
+              <!-- Minimal Centered Taskbar -->
+              <rect x="33" y="151" width="262" height="18" fill="#FFFFFF" fill-opacity="0.82" />
+              <rect x="132" y="156" width="8" height="8" rx="2" fill="#94A3B8" />
+              <rect x="145" y="156" width="8" height="8" rx="2" fill="#CBD5E1" />
+              <rect x="158" y="156" width="8" height="8" rx="2" fill="#CBD5E1" />
+              <rect x="171" y="156" width="8" height="8" rx="2" fill="#CBD5E1" />
+              <circle cx="278" cy="160" r="3" fill="#0066CC" />
+            </g>
+
+            <!-- Screen Inner Content: Away State (Locked) -->
+            <g class="screen-away">
+              <rect x="33" y="7" width="262" height="162" rx="4" fill="#111318" />
+              <g transform="translate(148 52)">
+                <rect x="0" y="14" width="32" height="24" rx="6" fill="#222630" stroke="#475569" stroke-width="1.4" />
+                <path d="M8 14 V10 C8 5.6 11.6 2 16 2 C20.4 2 24 5.6 24 10 V14" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" />
+                <circle cx="16" cy="25" r="2.6" fill="#60A5FA" />
+              </g>
+              <text x="164" y="114" text-anchor="middle" font-size="12" font-weight="600" fill="#F5F5F7">离开自动锁屏</text>
+              <text x="164" y="131" text-anchor="middle" font-size="10" fill="#94A3B8">原生锁屏守护 · 靠近即亮屏</text>
+            </g>
+
+            <!-- Sharp Milled Base Deck -->
+            <path d="M6 176 H322 L318 188 C317 189.5 314 190 310 190 H18 C14 190 11 189.5 10 188 L6 176 Z" fill="url(#winBody)" stroke="#BFC7D5" stroke-width="1" />
+            <text x="164" y="212" text-anchor="middle" font-size="12" font-weight="600" fill="#1D1D1F">Windows 笔记本</text>
+          </g>
+
+          <!-- ==================== DEVICE 3: iPhone Silhouette (Center-Left) ==================== -->
+          <g class="device device-ios" transform="translate(414 274)" filter="url(#deviceShadow)">
+            <rect x="0" y="0" width="82" height="148" rx="18" fill="#1B1D21" stroke="#3A3E47" stroke-width="1.3" />
+            <rect x="4.5" y="4.5" width="73" height="139" rx="14" fill="#FAF9F6" />
+            <!-- Top Pill Cutout -->
+            <rect x="29" y="9.5" width="24" height="5.5" rx="2.75" fill="#1B1D21" />
+            <!-- Black Sesame Mark -->
+            <g transform="translate(27 32) scale(0.44)">
+              <path d="M47.8 11.2C52.6 14.8 53.6 25.4 49.4 35.8C45.2 46.2 35.6 54.4 24.4 53.8C15.6 53.3 10.6 46.8 11.4 38.4C12.2 29.8 19.6 22.8 29.4 17.6C36.6 13.8 43.8 8.2 47.8 11.2Z" fill="#1D1D1F" />
+              <path d="M22.2 36.2C20.4 33.4 23.4 27.6 29.8 23.2C34.4 20.1 38.8 18.2 40.4 18.8C37.2 22.4 32.8 27.2 27.8 32.2C25.2 34.8 23.4 37.8 22.2 36.2Z" fill="#FAF9F6" />
+            </g>
+            <text x="41" y="75" text-anchor="middle" font-size="9.5" font-weight="650" fill="#1D1D1F">iOS 芝麻</text>
+            <rect x="13" y="86" width="56" height="18" rx="9" fill="#FFFFFF" stroke="#E5E5E7" stroke-width="0.9" />
+            <circle class="phone-status-dot" cx="23" cy="95" r="2.6" fill="#18864B" />
+            <text class="phone-status-text-near" x="45" y="98" text-anchor="middle" font-size="8.2" font-weight="550" fill="#1D1D1F">守护 2 台</text>
+            <text class="phone-status-text-away" x="45" y="98" text-anchor="middle" font-size="8.2" font-weight="550" fill="#6E6E73">已离席</text>
+            <rect x="15" y="112" width="52" height="16" rx="6" fill="#1D1D1F" fill-opacity="0.06" />
+            <text x="41" y="123" text-anchor="middle" font-size="7.8" fill="#515154">随身蓝牙钥匙</text>
+            <!-- Home Indicator -->
+            <rect x="27" y="137" width="28" height="2.4" rx="1.2" fill="#1D1D1F" fill-opacity="0.3" />
+            <text x="41" y="166" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1D1D1F">iPhone</text>
+          </g>
+
+          <!-- ==================== DEVICE 4: Android Silhouette (Center-Right) ==================== -->
+          <g class="device device-android" transform="translate(544 274)" filter="url(#deviceShadow)">
+            <rect x="0" y="0" width="82" height="148" rx="14" fill="#1D2229" stroke="#3C4450" stroke-width="1.3" />
+            <rect x="4" y="4" width="74" height="140" rx="10.5" fill="#FAF9F6" />
+            <!-- Centered Punch-Hole Camera -->
+            <circle cx="41" cy="11.5" r="2.6" fill="#1D2229" />
+            <!-- Black Sesame Mark -->
+            <g transform="translate(27 32) scale(0.44)">
+              <path d="M47.8 11.2C52.6 14.8 53.6 25.4 49.4 35.8C45.2 46.2 35.6 54.4 24.4 53.8C15.6 53.3 10.6 46.8 11.4 38.4C12.2 29.8 19.6 22.8 29.4 17.6C36.6 13.8 43.8 8.2 47.8 11.2Z" fill="#1D1D1F" />
+              <path d="M22.2 36.2C20.4 33.4 23.4 27.6 29.8 23.2C34.4 20.1 38.8 18.2 40.4 18.8C37.2 22.4 32.8 27.2 27.8 32.2C25.2 34.8 23.4 37.8 22.2 36.2Z" fill="#FAF9F6" />
+            </g>
+            <text x="41" y="75" text-anchor="middle" font-size="9.5" font-weight="650" fill="#1D1D1F">Android 芝麻</text>
+            <rect x="13" y="86" width="56" height="18" rx="9" fill="#FFFFFF" stroke="#E5E5E7" stroke-width="0.9" />
+            <circle class="phone-status-dot" cx="23" cy="95" r="2.6" fill="#0066CC" />
+            <text class="phone-status-text-near" x="45" y="98" text-anchor="middle" font-size="8.2" font-weight="550" fill="#1D1D1F">守护 2 台</text>
+            <text class="phone-status-text-away" x="45" y="98" text-anchor="middle" font-size="8.2" font-weight="550" fill="#6E6E73">已离席</text>
+            <rect x="15" y="112" width="52" height="16" rx="6" fill="#0066CC" fill-opacity="0.08" />
+            <text x="41" y="123" text-anchor="middle" font-size="7.8" fill="#0055B3">离线扫码认主</text>
+            <rect x="29" y="137.5" width="24" height="2" rx="1" fill="#1D1D1F" fill-opacity="0.26" />
+            <text x="41" y="166" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1D1D1F">Android 手机</text>
+          </g>
+        </svg>
+
+        <!-- Compact Mobile Readout Strip for Instant Legibility -->
+        <div class="mobile-device-strip" aria-hidden="true">
+          <div class="mobile-dev-chip">
+            <span class="mobile-dev-name">MacBook</span>
+            <span class="mobile-dev-state state-near">近场已解锁</span>
+            <span class="mobile-dev-state state-away">已自动锁屏</span>
+          </div>
+          <div class="mobile-dev-chip">
+            <span class="mobile-dev-name">Windows</span>
+            <span class="mobile-dev-state state-near">守护就绪</span>
+            <span class="mobile-dev-state state-away">已自动锁屏</span>
+          </div>
+          <div class="mobile-dev-chip">
+            <span class="mobile-dev-name">iPhone</span>
+            <span class="mobile-dev-state state-near">蓝牙守护 2 台</span>
+            <span class="mobile-dev-state state-away">已离开工位</span>
+          </div>
+          <div class="mobile-dev-chip">
+            <span class="mobile-dev-name">Android</span>
+            <span class="mobile-dev-state state-near">蓝牙守护 2 台</span>
+            <span class="mobile-dev-state state-away">已离开工位</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const stage = document.querySelector('[data-hero-stage]');
+    if (!stage) return;
+    const label = stage.querySelector('[data-stage-label]');
+    const buttons = stage.querySelectorAll('[data-set-state]');
+
+    const copyMap = {
+      near: '近场加密连接中 · 蓝牙心跳正常 · 电脑已解锁',
+      away: '随身设备已远离 · 电脑自动锁屏 · 等待归来',
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = btn.getAttribute('data-set-state');
+        if (!next) return;
+        stage.setAttribute('data-state', next);
+        if (label && copyMap[next]) label.textContent = copyMap[next];
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    padding-top: clamp(3.5rem, 7vw, 5.5rem);
+    padding-bottom: clamp(4rem, 7vw, 6.25rem);
+    overflow: hidden;
+    background: linear-gradient(180deg, #fafbfc 0%, #ffffff 42%, #f7f8fa 100%);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-ambient {
+    position: absolute;
+    inset: -120px auto auto 50%;
+    transform: translateX(-50%);
+    width: min(980px, 110vw);
+    height: 460px;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(0, 102, 204, 0.08) 0%,
+      rgba(24, 134, 75, 0.03) 45%,
+      transparent 72%
+    );
+    pointer-events: none;
+  }
+
+  .hero-container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-copy {
+    max-width: 780px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.36rem 0.9rem;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-xs);
+    font-size: 0.8125rem;
+    font-weight: 520;
+    color: var(--ink-secondary);
+    margin-bottom: 1.5rem;
+  }
+
+  .kicker-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 0 3px rgba(24, 134, 75, 0.14);
+  }
+
+  .kicker-divider {
+    color: var(--border-strong);
+  }
+
+  .hero-title {
+    margin: 0;
+    font-size: clamp(2.05rem, 5.8vw, 4.35rem);
+    font-weight: 680;
+    line-height: 1.1;
+    letter-spacing: -0.036em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .hero-subtitle {
+    margin: 1.35rem auto 0;
+    max-width: 640px;
+    font-size: clamp(1.02rem, 1.8vw, 1.24rem);
+    line-height: 1.72;
+    color: var(--ink-muted);
+    text-wrap: pretty;
+  }
+
+  .hero-actions {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+  }
+
+  .hero-release-note {
+    margin: 1.15rem 0 0;
+    font-size: 0.84rem;
+    color: var(--ink-faint);
+  }
+
+  .hero-release-note strong {
+    color: var(--ink-secondary);
+    font-weight: 600;
+  }
+
+  /* Spatial Stage */
+  .hero-stage-shell {
+    margin-top: clamp(2.75rem, 5vw, 4rem);
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+
+  .stage-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1.25rem;
+    padding: 0.9rem 1.35rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(250, 250, 252, 0.9);
+  }
+
+  .stage-status-readout {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.84rem;
+    color: var(--ink-secondary);
+    font-weight: 500;
+  }
+
+  .stage-pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 0 4px rgba(24, 134, 75, 0.14);
+    transition: background-color var(--duration-base) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out);
+  }
+
+  [data-state='away'] .stage-pulse {
+    background: #64748b;
+    box-shadow: 0 0 0 4px rgba(100, 116, 139, 0.16);
+  }
+
+  .stage-controls {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: var(--radius-pill);
+    background: #ededf0;
+    gap: 2px;
+  }
+
+  .stage-pill {
+    border: none;
+    background: transparent;
+    padding: 0.38rem 0.9rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.8rem;
+    font-weight: 550;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out);
+  }
+
+  .stage-pill.is-active {
+    background: #ffffff;
+    color: var(--ink);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+
+  .stage-canvas {
+    padding: clamp(0.75rem, 2vw, 1.5rem) clamp(0.5rem, 2vw, 1.5rem) clamp(1rem, 2.2vw, 1.75rem);
+    background: linear-gradient(180deg, #ffffff 0%, #f9fafc 100%);
+  }
+
+  .ecosystem-svg {
+    width: 100%;
+    height: auto;
+    user-select: none;
+  }
+
+  /* SVG Animations & State Transitions */
+  .screen-near,
+  .screen-away,
+  .phone-status-text-near,
+  .phone-status-text-away,
+  .connection-arcs {
+    transition: opacity 380ms var(--ease-out);
+  }
+
+  [data-state='near'] .screen-away,
+  [data-state='near'] .phone-status-text-away {
+    opacity: 0;
+  }
+
+  [data-state='away'] .screen-near,
+  [data-state='away'] .phone-status-text-near {
+    opacity: 0;
+  }
+
+  [data-state='away'] .screen-away,
+  [data-state='away'] .phone-status-text-away {
+    opacity: 1;
+  }
+
+  [data-state='away'] .connection-arcs {
+    opacity: 0.24;
+  }
+
+  [data-state='away'] .nexus-dot,
+  [data-state='away'] .phone-status-dot {
+    fill: #94a3b8;
+  }
+
+  .arc-flow {
+    animation: signalFlow 2.6s linear infinite;
+  }
+
+  .arc-flow-delay {
+    animation-delay: -1.3s;
+  }
+
+  [data-state='away'] .arc-flow {
+    animation-play-state: paused;
+    opacity: 0;
+  }
+
+  .ripple {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    animation: radarPulse 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  .ripple-2 {
+    animation-delay: 1.8s;
+  }
+
+  [data-state='away'] .ripple {
+    animation-duration: 5.5s;
+    stroke: #94a3b8;
+  }
+
+  @keyframes signalFlow {
+    from {
+      stroke-dashoffset: 68;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes radarPulse {
+    0% {
+      transform: scale(0.75);
+      opacity: 0.4;
+    }
+    100% {
+      transform: scale(3.4);
+      opacity: 0;
+    }
+  }
+
+  .mobile-device-strip {
+    display: none;
+  }
+
+  @media (max-width: 640px) {
+    .kicker-divider {
+      display: none;
+    }
+    .hero-kicker {
+      gap: 0.3rem 0.65rem;
+      padding: 0.42rem 0.85rem;
+    }
+    .stage-topbar {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 0.85rem 1rem;
+    }
+    .stage-status-readout {
+      font-size: 0.8rem;
+    }
+    .stage-controls {
+      width: 100%;
+    }
+    .stage-pill {
+      flex: 1;
+      text-align: center;
+    }
+    .mobile-device-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+    .mobile-dev-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding: 0.48rem 0.68rem;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+    }
+    .mobile-dev-name {
+      font-weight: 620;
+      color: var(--ink);
+    }
+    .mobile-dev-state {
+      font-weight: 550;
+    }
+    .state-near {
+      color: var(--emerald);
+    }
+    .state-away {
+      color: var(--ink-muted);
+    }
+    [data-state='near'] .state-away,
+    [data-state='away'] .state-near {
+      display: none;
+    }
+  }
+</style>

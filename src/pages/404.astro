@@ -1,0 +1,72 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BrandMark from '@components/BrandMark.astro';
+---
+
+<BaseLayout
+  title="页面未找到 (404)"
+  description="你访问的页面不存在或已移动，请返回芝麻开门首页或前往下载中心。"
+  canonicalPath="/404"
+  noIndex={true}
+>
+  <section class="section not-found-section">
+    <div class="container-narrow not-found-inner">
+      <BrandMark variant="door" size={64} framed />
+      <p class="error-code">404</p>
+      <h1 class="error-title">这扇门后面暂时没有内容。</h1>
+      <p class="error-desc">
+        你访问的链接可能已调整或输入有误。可以返回首页，或直接前往下载中心与使用指南。
+      </p>
+      <div class="error-actions">
+        <a href="/" class="btn btn-primary">返回首页</a>
+        <a href="/download" class="btn btn-secondary">前往下载中心</a>
+        <a href="/guide" class="btn btn-secondary">查看使用指南</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found-section {
+    padding-block: clamp(5rem, 12vw, 9rem);
+  }
+
+  .not-found-inner {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .error-code {
+    margin: 1.25rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 650;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+
+  .error-title {
+    margin: 0.55rem 0 0;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 650;
+    letter-spacing: -0.03em;
+  }
+
+  .error-desc {
+    margin: 0.85rem auto 0;
+    max-width: 460px;
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: var(--ink-muted);
+  }
+
+  .error-actions {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+</style>

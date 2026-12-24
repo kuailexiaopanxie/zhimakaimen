@@ -1,0 +1,211 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SITE } from '@data/site';
+---
+
+<BaseLayout
+  title="隐私政策"
+  description="了解芝麻开门（zhimakaimen）关于蓝牙权限、设备配对信息、本地存储数据、网络通信、数据删除方式与待确认隐私合规细则的透明说明。"
+  canonicalPath="/privacy"
+>
+  <section class="page-hero">
+    <div class="container-narrow">
+      <span class="eyebrow">Privacy Policy</span>
+      <h1 class="page-hero-title">隐私政策与数据说明。</h1>
+      <p class="page-hero-subtitle">
+        透明说明芝麻开门（{SITE.brandEn}）对蓝牙权限、配对信息、系统权限、本机存储与网络通信的处理方式。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow policy-stack">
+      <div class="callout callout-amber">
+        <strong>文档状态提示（待正式运营前核定）：</strong>
+        本页面已依据当前客户端代码库的真实本地架构建立完整隐私说明框架。其中涉及正式商业运营主体信息、官网访问统计/日志策略、崩溃诊断上报机制及正式隐私联系邮箱等条款，在最终确认前均以<strong>「待确认」</strong>明确标示，绝不在未经核实的情况下做出笼统或未经验证的绝对承诺。
+      </div>
+
+      <article class="card policy-section">
+        <h2>1. 适用范围与说明主体</h2>
+        <p>
+          本隐私说明适用于芝麻开门（{SITE.brandEn}）官方网站（<code>{SITE.domain}</code>）以及覆盖 macOS、Windows、iOS、Android 四个平台的芝麻开门客户端应用。
+        </p>
+        <p class="pending-note">
+          <span class="pending-tag">待确认</span>
+          正式运营主体名称、注册地址、政策生效日期及版本号将在正式商业发布前由运营与法务核定后补充。
+        </p>
+      </article>
+
+      <article class="card policy-section">
+        <h2>2. 蓝牙权限与近场通信</h2>
+        <p>
+          低功耗蓝牙（BLE）是实现设备近场守护的核心通道。客户端申请蓝牙权限的用途包括：
+        </p>
+        <ul>
+          <li>在已配对的电脑端与手机端之间建立 BLE GATT 连接并收发加密心跳。</li>
+          <li>读取连接设备的实时蓝牙信号强度（RSSI），用于本地计算离开锁屏或靠近唤醒状态。</li>
+          <li>在 Android 12 及以上版本中，蓝牙权限已声明不用于推导地理位置（<code>neverForLocation</code>）。</li>
+        </ul>
+      </article>
+
+      <article class="card policy-section">
+        <h2>3. 设备配对信息与设备标识信息</h2>
+        <ul>
+          <li>
+            <strong>配对信息</strong>：首次绑定通过 180 秒限时光学二维码在电脑端与手机端现场交换 32 字节本地共享密钥，并记录用于区分多台电脑的自定义设备名称与配对标识。
+          </li>
+          <li>
+            <strong>设备标识信息</strong>：客户端仅在本地维护配对关系所需的设备标识、随机挑战值与 HMAC-SHA256 防重放签名状态；日常蓝牙通信不依赖云端统一账号 ID。
+          </li>
+          <li>
+            <strong>跨平台同步</strong>：当前版本不存在云端账号体系，不同设备间的配对信息不会自动同步至云端。
+          </li>
+        </ul>
+      </article>
+
+      <article class="card policy-section">
+        <h2>4. 本地存储数据</h2>
+        <p>基于当前客户端架构，以下数据保存在用户本机设备中：</p>
+        <ul>
+          <li><strong>macOS</strong>：32 字节蓝牙配对密钥保存在本机硬件绑定 AES-256-GCM 加密库；若用户主动开启全自动解锁，Mac 开机登录密码保存在 macOS 系统登录钥匙串中（标记为仅本机可访问）。</li>
+          <li><strong>Windows</strong>：若用户主动开启模式 A 全自动解锁，Windows 登录凭据经 Windows DPAPI 加密后保存在本机，不会发送给手机伴侣端。</li>
+          <li><strong>iOS / Android</strong>：已绑定电脑的 32 字节共享密钥与设备列表分别保存在系统钥匙串（Keychain）或 Android Keystore / 本地应用私有存储中。</li>
+          <li><strong>偏好与标定参数</strong>：距离档位预设、实景标定 RSSI 阈值、电池守候时长等配置保存在本机应用设置目录。</li>
+        </ul>
+      </article>
+
+      <article class="card policy-section">
+        <h2>5. 系统权限清单</h2>
+        <p>客户端遵循按需申请原则，不同平台可能涉及如下系统权限：</p>
+        <ul>
+          <li><strong>蓝牙权限（全平台必需）</strong>：用于近场发现、连接与信号检测。</li>
+          <li><strong>相机权限（iOS / Android，仅扫码时使用）</strong>：仅用于扫描电脑端生成的配对二维码，不拍摄或留存照片。</li>
+          <li><strong>辅助功能权限（macOS，可选）</strong>：仅当用户主动开启全自动密码解锁模式时按需引导授权。</li>
+          <li><strong>管理员权限与系统服务（Windows 模式 A，可选）</strong>：仅当用户主动安装模式 A 锁屏插件与 Session 0 服务时请求一次 UAC 授权；模式 B 无需管理员权限。</li>
+          <li><strong>忽略电池优化（Android，可选）</strong>：用于减少系统息屏杀后台导致的蓝牙断连。</li>
+        </ul>
+      </article>
+
+      <article class="card policy-section">
+        <h2>6. 网络通信与第三方托管说明</h2>
+        <ul>
+          <li>
+            <strong>日常蓝牙守护</strong>：已配对设备间的锁屏与唤醒通信通过近场低功耗蓝牙直接进行，不依赖互联网连接。
+          </li>
+          <li>
+            <strong>应用内检查更新</strong>：当用户手动或自动触发检查更新时，客户端会向发版托管地址（当前为 GitHub Releases）发起 HTTPS 请求，获取版本清单（<code>update-manifest.json</code>）及安装包文件以完成 SHA-256 校验与升级。
+          </li>
+          <li>
+            <strong>官网静态访问与 CDN</strong>：本官方网站托管于 Cloudflare 边缘网络（Cloudflare Pages）；访问网页时，基础网络传输层信息（如请求 IP、User-Agent 等）会按托管服务商标准基础设施规则处理。
+          </li>
+        </ul>
+      </article>
+
+      <article class="card policy-section">
+        <h2>7. 数据收集、处理与第三方服务</h2>
+        <p class="pending-note">
+          <span class="pending-tag">待确认</span>
+          在最终商业发布前，我们需完成以下事项的正式核对与披露，届时将在此明确列明：
+        </p>
+        <ul>
+          <li>是否启用网站匿名访问分析（如 Cloudflare Web Analytics）及其具体数据类型。</li>
+          <li>客户端未来是否提供用户可选的诊断日志或崩溃报告提交机制。</li>
+          <li>安装包分发迁移至 Cloudflare R2 或上架 App Store / Google Play 后，对应分发平台涉及的第三方服务条款与日志留存周期。</li>
+        </ul>
+      </article>
+
+      <article class="card policy-section">
+        <h2>8. 用户数据删除与权限撤回</h2>
+        <ul>
+          <li><strong>解除配对</strong>：在电脑端或手机端删除已绑定设备，即可清除对应设备的 32 字节共享密钥与配对记录。</li>
+          <li><strong>清除登录凭据</strong>：在桌面端「安全防护与自检」中关闭全自动解锁或清除已保存密码，即可删除本机钥匙串 / Windows DPAPI 中的登录凭据（连续 2 次自动解锁失败时亦会自动清空）。</li>
+          <li><strong>撤回系统权限与卸载</strong>：随时可在系统设置中关闭蓝牙、相机或辅助功能权限；Windows 模式 A 可通过 <code>Uninstall-ModeA-Admin.bat</code> 完整卸载后台服务与锁屏插件；卸载应用即可清除本机应用数据。</li>
+        </ul>
+        <p class="pending-note">
+          <span class="pending-tag">待确认</span>
+          如未来引入任何需要联系支持团队处理的数据删除请求流程，将在此补充响应时限与处理路径。
+        </p>
+      </article>
+
+      <article class="card policy-section">
+        <h2>9. 联系方式与政策更新</h2>
+        <p>
+          如你对本隐私政策或设备数据处理方式有任何疑问、建议或合规问询，请通过以下方式联系我们：
+        </p>
+        {SITE.contactEmail ? (
+          <p>
+            隐私联系邮箱：<a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
+          </p>
+        ) : (
+          <p class="pending-note">
+            <span class="pending-tag">待确认</span>
+            官方隐私联系邮箱尚未最终启用（将在 <code>src/data/site.ts</code> 配置确认后自动展示）。当前可先通过 <a href="/contact">联系我们</a> 页面中的公开沟通渠道与我们取得联系。
+          </p>
+        )}
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .policy-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .policy-section {
+    padding: clamp(1.4rem, 2.8vw, 2rem);
+  }
+
+  .policy-section h2 {
+    margin: 0 0 0.85rem;
+    font-size: 1.22rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .policy-section p {
+    margin: 0.65rem 0 0;
+    font-size: 0.945rem;
+    line-height: 1.76;
+    color: var(--ink-secondary);
+  }
+
+  .policy-section ul {
+    margin: 0.7rem 0 0;
+    padding-left: 1.25rem;
+    font-size: 0.94rem;
+    line-height: 1.76;
+    color: var(--ink-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .policy-section a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .pending-note {
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-paper);
+    border: 1px dashed rgba(180, 83, 9, 0.35);
+    color: var(--ink-secondary);
+  }
+
+  .pending-tag {
+    display: inline-block;
+    margin-right: 0.45rem;
+    padding: 0.12rem 0.5rem;
+    border-radius: 6px;
+    background: var(--amber-soft);
+    color: var(--amber);
+    font-size: 0.74rem;
+    font-weight: 650;
+    vertical-align: 1px;
+  }
+</style>

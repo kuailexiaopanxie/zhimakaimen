@@ -1,0 +1,101 @@
+---
+interface Props {
+  variant?: 'door' | 'sesame';
+  size?: number;
+  framed?: boolean;
+  class?: string;
+}
+
+const {
+  variant = 'door',
+  size = 28,
+  framed = false,
+  class: className = '',
+} = Astro.props;
+---
+
+{framed ? (
+  <span
+    class={`brand-badge ${className}`}
+    style={`width: ${size}px; height: ${size}px;`}
+    aria-hidden="true"
+  >
+    {variant === 'door' ? (
+      <svg viewBox="0 0 64 64" fill="none" width={Math.round(size * 0.68)} height={Math.round(size * 0.68)}>
+        <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="9" y1="23.5" x2="15.5" y2="26.5" stroke-width="3.8" />
+          <line x1="7.5" y1="33.5" x2="15" y2="32" stroke-width="3.8" />
+          <path d="M21 49.5V23.5C21 14.8 27.6 10.8 35.2 11.9C39.2 12.5 42.6 14.3 45 16.8" stroke-width="4.8" />
+        </g>
+        <path
+          d="M35.5 19.2C35.5 17.6 36.5 16.2 38 15.6L50 11.2C52.4 10.3 55 12.1 55 14.7V47.3C55 48.9 54 50.3 52.5 50.9L40.5 55.3C38.1 56.2 35.5 54.4 35.5 51.8V19.2Z"
+          fill="currentColor"
+        />
+        <circle cx="41.5" cy="34.5" r="3" fill="#FAF9F6" />
+      </svg>
+    ) : (
+      <svg viewBox="0 0 64 64" fill="none" width={Math.round(size * 0.68)} height={Math.round(size * 0.68)}>
+        <path
+          d="M47.8 11.2C52.6 14.8 53.6 25.4 49.4 35.8C45.2 46.2 35.6 54.4 24.4 53.8C15.6 53.3 10.6 46.8 11.4 38.4C12.2 29.8 19.6 22.8 29.4 17.6C36.6 13.8 43.8 8.2 47.8 11.2Z"
+          fill="currentColor"
+        />
+        <path
+          d="M22.2 36.2C20.4 33.4 23.4 27.6 29.8 23.2C34.4 20.1 38.8 18.2 40.4 18.8C37.2 22.4 32.8 27.2 27.8 32.2C25.2 34.8 23.4 37.8 22.2 36.2Z"
+          fill="#FAF9F6"
+        />
+      </svg>
+    )}
+  </span>
+) : variant === 'door' ? (
+  <svg
+    class={className}
+    viewBox="0 0 64 64"
+    fill="none"
+    width={size}
+    height={size}
+    aria-hidden="true"
+  >
+    <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="9" y1="23.5" x2="15.5" y2="26.5" stroke-width="3.8" />
+      <line x1="7.5" y1="33.5" x2="15" y2="32" stroke-width="3.8" />
+      <path d="M21 49.5V23.5C21 14.8 27.6 10.8 35.2 11.9C39.2 12.5 42.6 14.3 45 16.8" stroke-width="4.8" />
+    </g>
+    <path
+      d="M35.5 19.2C35.5 17.6 36.5 16.2 38 15.6L50 11.2C52.4 10.3 55 12.1 55 14.7V47.3C55 48.9 54 50.3 52.5 50.9L40.5 55.3C38.1 56.2 35.5 54.4 35.5 51.8V19.2Z"
+      fill="currentColor"
+    />
+    <circle cx="41.5" cy="34.5" r="3" fill="var(--bg, #FFFFFF)" />
+  </svg>
+) : (
+  <svg
+    class={className}
+    viewBox="0 0 64 64"
+    fill="none"
+    width={size}
+    height={size}
+    aria-hidden="true"
+  >
+    <path
+      d="M47.8 11.2C52.6 14.8 53.6 25.4 49.4 35.8C45.2 46.2 35.6 54.4 24.4 53.8C15.6 53.3 10.6 46.8 11.4 38.4C12.2 29.8 19.6 22.8 29.4 17.6C36.6 13.8 43.8 8.2 47.8 11.2Z"
+      fill="currentColor"
+    />
+    <path
+      d="M22.2 36.2C20.4 33.4 23.4 27.6 29.8 23.2C34.4 20.1 38.8 18.2 40.4 18.8C37.2 22.4 32.8 27.2 27.8 32.2C25.2 34.8 23.4 37.8 22.2 36.2Z"
+      fill="var(--bg, #FFFFFF)"
+    />
+  </svg>
+)}
+
+<style>
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 24%;
+    background: #faf9f6;
+    color: #1d1d1f;
+    border: 1px solid #e4e1da;
+    box-shadow: 0 2px 8px rgba(29, 29, 31, 0.06);
+    flex-shrink: 0;
+  }
+</style>

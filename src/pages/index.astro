@@ -1,0 +1,257 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Hero from '@components/Hero.astro';
+import PlatformCard from '@components/PlatformCard.astro';
+import CtaBanner from '@components/CtaBanner.astro';
+import { SITE } from '@data/site';
+import { PLATFORMS } from '@data/platforms';
+import { LATEST_RELEASE } from '@data/downloads';
+
+const values = [
+  {
+    index: '01',
+    title: '跨平台设备协同',
+    description:
+      '打破单一操作系统生态边界。一台 iPhone 或 Android「芝麻」手机，可同时绑定并守护多台 MacBook 与 Windows 电脑，彻底解耦云账号。',
+    tag: '一机多控 · 零云账号',
+  },
+  {
+    index: '02',
+    title: '纯本地加密蓝牙连接',
+    description:
+      '首次通过 180 秒限时光学二维码在设备间交换 32 字节本地共享密钥，日常以低功耗蓝牙加密心跳与 HMAC-SHA256 防重放签名保持连接。',
+    tag: 'BLE GATT · 本机密钥库',
+  },
+  {
+    index: '03',
+    title: '自动化与防误锁守护',
+    description:
+      '起身离开自动关门锁屏，回到工位自然唤醒或解锁。融合键鼠操作防误锁、视频会议/全屏暂缓、合盖休眠释放与电池限时守候机制。',
+    tag: '离席锁屏 · 场景感知',
+  },
+  {
+    index: '04',
+    title: '简洁克制的使用体验',
+    description:
+      '内置近/中/远三档预设与两步实景距离标定，桌面端轻量化常驻菜单栏与系统托盘；支持手动锁屏冷却与连续失败熔断保护。',
+    tag: '轻量原生 · 安全可控',
+  },
+];
+
+const steps = [
+  {
+    step: 'STEP 01',
+    title: '光学二维码认主',
+    body: '电脑端生成 180 秒限时配对二维码，手机端「芝麻」离线扫码完成 32 字节本地密钥交换，无需注册账号，不经由云端中转。',
+  },
+  {
+    step: 'STEP 02',
+    title: '动态加密心跳与滤波',
+    body: '通过低功耗蓝牙持续交换防重放签名心跳，结合滑动中值与一维卡尔曼滤波平滑信号抖动，并融合本机键鼠活跃状态避免打字误锁。',
+  },
+  {
+    step: 'STEP 03',
+    title: '离开自动锁，归来自然开',
+    body: '携带手机离开电脑后自动进入安全锁屏状态；回到工位自动点亮屏幕或按所选安全模式完成无感解锁，让离开与回归都从容自然。',
+  },
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: `${SITE.brandZh} (${SITE.brandEn})`,
+  alternateName: 'ZhimaKaimen',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'macOS, Windows, iOS, Android',
+  softwareVersion: LATEST_RELEASE.latestVersion,
+  url: SITE.siteUrl,
+  description: SITE.defaultDescription,
+};
+---
+
+<BaseLayout
+  title={`${SITE.brandZh} ${SITE.brandLogoEn} — ${SITE.heroTitle}`}
+  description={SITE.defaultDescription}
+  canonicalPath="/"
+  structuredData={structuredData}
+>
+  <Hero />
+
+  <!-- Core Value Showcase -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header centered">
+        <span class="eyebrow">Core Value</span>
+        <h2 class="section-title">让设备之间的守护，像呼吸一样自然。</h2>
+        <p class="section-lead">
+          不依赖云账号，不打扰日常专注。芝麻开门把复杂的蓝牙信号处理与系统安全机制藏在幕后，只把安心留给你。
+        </p>
+      </div>
+
+      <div class="grid-2 value-grid">
+        {values.map((item) => (
+          <article class="card value-card">
+            <div class="value-top">
+              <span class="value-index">{item.index}</span>
+              <span class="value-tag">{item.tag}</span>
+            </div>
+            <h3 class="value-title">{item.title}</h3>
+            <p class="value-desc">{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Restrained Obsidian Architecture Spotlight -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">How It Works</span>
+        <h2 class="section-title">三步建立只属于你的近场信任。</h2>
+        <p class="section-lead">
+          所有配对密钥与解锁凭据均按操作系统原生安全机制保存在本机，用简洁透明的工程架构守护隐私边界。
+        </p>
+      </div>
+
+      <div class="grid-3 flow-grid">
+        {steps.map((s) => (
+          <article class="flow-card">
+            <span class="flow-step">{s.step}</span>
+            <h3 class="flow-title">{s.title}</h3>
+            <p class="flow-body">{s.body}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="dark-strip-footer">
+        <a href="/product#principles" class="dark-link">
+          深入了解蓝牙协同与安全防护原理 →
+        </a>
+        <a href="/privacy" class="dark-link">
+          查看隐私与本机存储说明 →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Equal Four-Platform Showcase -->
+  <section class="section section-subtle">
+    <div class="container">
+      <div class="section-header centered">
+        <span class="eyebrow">Cross-Platform</span>
+        <h2 class="section-title">四大平台，同等重视。</h2>
+        <p class="section-lead">
+          无论你的主力工作设备是 MacBook 还是 Windows 笔记本，无论随身携带的是 iPhone 还是 Android 手机，芝麻开门都以统一协议为你协同守护。
+        </p>
+      </div>
+
+      <div class="grid-4">
+        {PLATFORMS.map((platform) => (
+          <PlatformCard platform={platform} showGuideLink />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Brand CTA -->
+  <CtaBanner />
+</BaseLayout>
+
+<style>
+  .value-card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.6rem, 3vw, 2.2rem);
+  }
+
+  .value-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .value-index {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 650;
+    color: var(--ink-faint);
+  }
+
+  .value-tag {
+    padding: 0.24rem 0.7rem;
+    border-radius: var(--radius-pill);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    font-size: 0.76rem;
+    font-weight: 540;
+    color: var(--ink-secondary);
+  }
+
+  .value-title {
+    margin: 0;
+    font-size: 1.28rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .value-desc {
+    margin: 0.75rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.72;
+    color: var(--ink-muted);
+  }
+
+  .flow-card {
+    padding: clamp(1.5rem, 2.6vw, 2rem);
+    border-radius: var(--radius-lg);
+    background: var(--bg-dark-elevated);
+    border: 1px solid var(--border-dark);
+  }
+
+  .flow-step {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #60a5fa;
+    margin-bottom: 0.9rem;
+  }
+
+  .flow-title {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 620;
+    letter-spacing: -0.015em;
+    color: #ffffff;
+  }
+
+  .flow-body {
+    margin: 0.75rem 0 0;
+    font-size: 0.925rem;
+    line-height: 1.72;
+    color: var(--ink-on-dark-muted);
+  }
+
+  .dark-strip-footer {
+    margin-top: 2.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+  }
+
+  .dark-link {
+    font-size: 0.9375rem;
+    font-weight: 520;
+    color: #93c5fd;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .dark-link:hover {
+    color: #ffffff;
+  }
+</style>

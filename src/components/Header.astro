@@ -1,0 +1,272 @@
+---
+import BrandMark from './BrandMark.astro';
+import { SITE } from '@data/site';
+import { HEADER_NAV, HEADER_CTA } from '@data/navigation';
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand-link" aria-label={`${SITE.brandZh} ${SITE.brandLogoEn} 首页`}>
+      <BrandMark variant="door" size={26} />
+      <span class="brand-wordmark">
+        <span class="brand-zh">{SITE.brandZh}</span>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="brand-en">{SITE.brandLogoEn}</span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="主导航">
+      {HEADER_NAV.map((item) => {
+        const isActive = currentPath === item.href;
+        return (
+          <a
+            href={item.href}
+            class:list={['nav-link', { 'is-active': isActive }]}
+            aria-current={isActive ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="header-actions">
+      <a href={HEADER_CTA.href} class="btn btn-primary btn-sm header-cta">
+        {HEADER_CTA.label}
+      </a>
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-label="打开导航菜单"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        data-menu-toggle
+      >
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav-drawer" class="mobile-drawer" hidden data-mobile-drawer>
+    <nav class="container mobile-nav" aria-label="移动端导航">
+      {HEADER_NAV.map((item) => {
+        const isActive = currentPath === item.href;
+        return (
+          <a
+            href={item.href}
+            class:list={['mobile-nav-link', { 'is-active': isActive }]}
+            aria-current={isActive ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+      <a href={HEADER_CTA.href} class="btn btn-primary mobile-cta">
+        {HEADER_CTA.label}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const toggle = document.querySelector('[data-menu-toggle]');
+    const drawer = document.querySelector('[data-mobile-drawer]');
+    if (!toggle || !drawer) return;
+
+    const closeDrawer = () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', '打开导航菜单');
+      drawer.setAttribute('hidden', '');
+    };
+
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      if (expanded) {
+        closeDrawer();
+      } else {
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.setAttribute('aria-label', '关闭导航菜单');
+        drawer.removeAttribute('hidden');
+      }
+    });
+
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeDrawer);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDrawer();
+    });
+  })();
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--surface-glass);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.62rem;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+
+  .brand-wordmark {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.42rem;
+    letter-spacing: -0.015em;
+  }
+
+  .brand-zh {
+    font-size: 1.02rem;
+    font-weight: 650;
+  }
+
+  .brand-sep {
+    color: var(--border-strong);
+    font-weight: 400;
+    font-size: 0.9rem;
+  }
+
+  .brand-en {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    letter-spacing: -0.01em;
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .nav-link {
+    padding: 0.45rem 0.85rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.9rem;
+    font-weight: 480;
+    color: var(--ink-secondary);
+    transition:
+      color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .nav-link:hover {
+    color: var(--ink);
+    background: rgba(29, 29, 31, 0.045);
+  }
+
+  .nav-link.is-active {
+    color: var(--ink);
+    font-weight: 560;
+    background: rgba(29, 29, 31, 0.06);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .menu-toggle {
+    display: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .menu-line {
+    width: 17px;
+    height: 1.6px;
+    border-radius: 2px;
+    background: var(--ink);
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-line:first-child {
+    transform: translateY(3.3px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-line:last-child {
+    transform: translateY(-3.3px) rotate(-45deg);
+  }
+
+  .mobile-drawer {
+    border-top: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.96);
+    padding-block: 1rem 1.4rem;
+  }
+
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .mobile-nav-link {
+    padding: 0.75rem 0.9rem;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ink-secondary);
+  }
+
+  .mobile-nav-link.is-active {
+    background: var(--bg-subtle);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .mobile-cta {
+    margin-top: 0.75rem;
+    width: 100%;
+  }
+
+  @media (max-width: 860px) {
+    .desktop-nav,
+    .header-cta {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .brand-sep,
+    .brand-en {
+      display: none;
+    }
+  }
+</style>

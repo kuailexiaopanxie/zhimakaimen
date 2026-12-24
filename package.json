@@ -1,0 +1,24 @@
+{
+  "name": "zhimakaimen-website",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "芝麻开门（zhimakaimen）官方网站 —— 跨平台智能蓝牙钥匙与设备守护",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.3.0",
+    "astro": "^5.7.10"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.8.3"
+  }
+}

@@ -1,0 +1,333 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { CHANGELOG } from '@data/changelog';
+import { PLATFORMS, type PlatformId } from '@data/platforms';
+
+const platformNames: Record<PlatformId, string> = {
+  macos: 'macOS',
+  windows: 'Windows',
+  ios: 'iOS',
+  android: 'Android',
+};
+---
+
+<BaseLayout
+  title="更新日志"
+  description="按时间倒序查看芝麻开门（zhimakaimen）在 macOS、Windows、iOS 与 Android 各平台的真实版本变更记录。"
+  canonicalPath="/changelog"
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Changelog</span>
+      <h1 class="page-hero-title">更新日志。</h1>
+      <p class="page-hero-subtitle">
+        记录每一次真实可验证的版本迭代、体验优化与问题修复，支持按平台筛选查看。
+      </p>
+
+      <!-- Platform Filter Bar -->
+      <div class="filter-bar" role="group" aria-label="按平台筛选更新日志">
+        <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">
+          全部平台
+        </button>
+        {PLATFORMS.map((p) => (
+          <button type="button" class="filter-chip" data-filter={p.id} aria-pressed="false">
+            {p.name}
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow">
+      {CHANGELOG.length === 0 ? (
+        <div class="card empty-state">
+          <h2>暂无正式更新</h2>
+          <p>当首个正式版本发布后，版本号、发布时间及对应平台变更说明将按时间倒序在此呈现。</p>
+        </div>
+      ) : (
+        <div class="timeline" data-changelog-list>
+          {CHANGELOG.map((entry) => (
+            <article
+              class="card release-entry"
+              data-platforms={entry.platforms.join(',')}
+            >
+              <header class="entry-header">
+                <div class="entry-meta">
+                  <span class="entry-version">v{entry.version}</span>
+                  <time datetime={entry.date} class="entry-date">
+                    {entry.date}
+                  </time>
+                </div>
+                <div class="entry-platforms" aria-label="涉及平台">
+                  {entry.platforms.map((pid) => (
+                    <span class="platform-pill">{platformNames[pid]}</span>
+                  ))}
+                </div>
+              </header>
+
+              <p class="entry-summary">{entry.summary}</p>
+
+              <div class="entry-sections">
+                {entry.added && entry.added.length > 0 && (
+                  <div class="change-group">
+                    <h2 class="change-heading change-heading--added">新增功能</h2>
+                    <ul>
+                      {entry.added.map((line) => (
+                        <li>{line}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {entry.improved && entry.improved.length > 0 && (
+                  <div class="change-group">
+                    <h2 class="change-heading change-heading--improved">优化内容</h2>
+                    <ul>
+                      {entry.improved.map((line) => (
+                        <li>{line}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {entry.fixed && entry.fixed.length > 0 && (
+                  <div class="change-group">
+                    <h2 class="change-heading change-heading--fixed">修复问题</h2>
+                    <ul>
+                      {entry.fixed.map((line) => (
+                        <li>{line}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+
+              {entry.releaseUrl && (
+                <footer class="entry-footer">
+                  <a
+                    href={entry.releaseUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="entry-link"
+                  >
+                    查看 GitHub Release v{entry.version} ↗
+                  </a>
+                </footer>
+              )}
+            </article>
+          ))}
+
+          <div class="card empty-state" hidden data-filter-empty>
+            <h2>暂无正式更新</h2>
+            <p>当前筛选条件下暂无对应平台的独立版本记录，请切换「全部平台」查看完整历史。</p>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const chips = document.querySelectorAll('[data-filter]');
+    const entries = document.querySelectorAll('[data-platforms]');
+    const emptyEl = document.querySelector('[data-filter-empty]');
+    if (!chips.length || !entries.length) return;
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const filter = chip.getAttribute('data-filter') || 'all';
+        chips.forEach((c) => {
+          const active = c === chip;
+          c.classList.toggle('is-active', active);
+          c.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        let visibleCount = 0;
+        entries.forEach((entry) => {
+          const list = (entry.getAttribute('data-platforms') || '').split(',');
+          const match = filter === 'all' || list.includes(filter);
+          if (match) {
+            entry.removeAttribute('hidden');
+            visibleCount += 1;
+          } else {
+            entry.setAttribute('hidden', '');
+          }
+        });
+
+        if (emptyEl) {
+          if (visibleCount === 0) emptyEl.removeAttribute('hidden');
+          else emptyEl.setAttribute('hidden', '');
+        }
+      });
+    });
+  })();
+</script>
+
+<style>
+  .filter-bar {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .filter-chip {
+    padding: 0.48rem 1rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    font-size: 0.875rem;
+    font-weight: 520;
+    color: var(--ink-secondary);
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
+  }
+
+  .filter-chip:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .filter-chip.is-active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #ffffff;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+
+  .release-entry {
+    padding: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .entry-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+  }
+
+  .entry-meta {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .entry-version {
+    font-family: var(--font-mono);
+    font-size: 1.25rem;
+    font-weight: 680;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .entry-date {
+    font-size: 0.875rem;
+    color: var(--ink-faint);
+  }
+
+  .entry-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .platform-pill {
+    padding: 0.22rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    font-size: 0.76rem;
+    font-weight: 560;
+    color: var(--ink-secondary);
+  }
+
+  .entry-summary {
+    margin: 0.9rem 0 0;
+    font-size: 1rem;
+    font-weight: 520;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .entry-sections {
+    margin-top: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .change-heading {
+    margin: 0 0 0.45rem;
+    font-size: 0.8125rem;
+    font-weight: 650;
+    letter-spacing: 0.02em;
+  }
+
+  .change-heading--added {
+    color: var(--emerald);
+  }
+
+  .change-heading--improved {
+    color: var(--accent);
+  }
+
+  .change-heading--fixed {
+    color: var(--amber);
+  }
+
+  .change-group ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    font-size: 0.925rem;
+    line-height: 1.72;
+    color: var(--ink-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .entry-footer {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .entry-link {
+    font-size: 0.85rem;
+    font-weight: 520;
+    color: var(--accent);
+  }
+
+  .entry-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 3rem 1.5rem;
+  }
+
+  .empty-state h2 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .empty-state p {
+    margin: 0.65rem auto 0;
+    max-width: 440px;
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+  }
+</style>
