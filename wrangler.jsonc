@@ -1,0 +1,21 @@
+{
+  "name": "zhimakaimen",
+  "compatibility_date": "2026-12-24",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    {
+      "pattern": "zhimakai.men",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.zhimakai.men",
+      "custom_domain": true
+    }
+  ]
+}

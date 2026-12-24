@@ -2,7 +2,7 @@
 
 「芝麻开门」（`zhimakaimen`）官方品牌网站源码，域名：`https://zhimakai.men`。
 
-网站基于 **Astro + TypeScript + 模块化原生 CSS** 构建纯静态站点，部署于 **Cloudflare Pages**，所有平台状态、下载信息、更新日志与基础配置均集中在 `src/data/` 维护，易于长期扩展。
+网站基于 **Astro + TypeScript + 模块化原生 CSS** 构建纯静态站点，通过 GitHub 自动构建部署于 **Cloudflare（Workers Static Assets）**，所有平台状态、下载信息、更新日志与基础配置均集中在 `src/data/` 维护，易于长期扩展。
 
 ---
 
@@ -84,7 +84,7 @@ npm run preview
 3. 在 `src/pages/guide.astro` 补充对应平台使用指南章节。
 
 ### 6. 重新部署网站
-将修改提交并推送至 GitHub 仓库 `main` 分支即可自动触发 Cloudflare Pages 构建部署：
+仓库已绑定 Cloudflare 自动构建（配置文件见 [`wrangler.jsonc`](wrangler.jsonc)），将修改提交并推送至 GitHub 仓库 `main` 分支即可自动触发构建与上线：
 ```bash
 git add .
 git commit -m "chore: update release v1.0.9"

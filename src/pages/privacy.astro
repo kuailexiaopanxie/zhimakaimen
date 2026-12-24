@@ -96,7 +96,7 @@ import { SITE } from '@data/site';
             <strong>应用内检查更新</strong>：当用户手动或自动触发检查更新时，客户端会向发版托管地址（当前为 GitHub Releases）发起 HTTPS 请求，获取版本清单（<code>update-manifest.json</code>）及安装包文件以完成 SHA-256 校验与升级。
           </li>
           <li>
-            <strong>官网静态访问与 CDN</strong>：本官方网站托管于 Cloudflare 边缘网络（Cloudflare Pages）；访问网页时，基础网络传输层信息（如请求 IP、User-Agent 等）会按托管服务商标准基础设施规则处理。
+            <strong>官网静态访问与 CDN</strong>：本官方网站托管于 Cloudflare 边缘网络（Cloudflare 静态资产托管）；访问网页时，基础网络传输层信息（如请求 IP、User-Agent 等）会按托管服务商标准基础设施规则处理。
           </li>
         </ul>
       </article>
