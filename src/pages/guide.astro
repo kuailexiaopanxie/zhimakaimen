@@ -2,63 +2,62 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { SITE } from '@data/site';
 
-const toc = [
-  { id: 'getting-started', label: '1. 入门指南' },
-  { id: 'macos', label: '2. macOS 指南' },
-  { id: 'windows', label: '3. Windows 指南' },
-  { id: 'ios', label: '4. iOS 指南' },
-  { id: 'android', label: '5. Android 指南' },
-  { id: 'cross-platform', label: '6. 跨平台连接指南' },
-  { id: 'troubleshooting', label: '7. 故障排查' },
+const quickSteps = [
+  {
+    step: '01',
+    title: '分别安装客户端',
+    desc: '在电脑（macOS / Windows）安装「芝麻开门」，在手机（Android / iOS）安装伴侣端「芝麻」，开启系统蓝牙。',
+  },
+  {
+    step: '02',
+    title: '180 秒二维码认主',
+    desc: '电脑端点击「生成配对二维码」，手机离线扫码完成 32 字节本机密钥交换，无需注册云端账号。',
+  },
+  {
+    step: '03',
+    title: '选择距离或实景标定',
+    desc: '按工位环境选择近 / 中（推荐）/ 远三档预设，或运行两步实景标定，即可开始日常无感守护。',
+  },
 ];
 
-const troubleshootingItems = [
+const troubleshooting = [
   {
     title: '搜索不到设备',
-    checks: [
-      '确认电脑端与手机端的系统蓝牙总开关均已开启，且处于近场有效范围内（首次配对建议 1 米内）。',
-      '在 Windows 笔记本上，检查状态栏或「技术诊断信息」确认蓝牙适配器支持 BLE 外设角色（Peripheral Role）。',
-      '确保电脑端应用正在运行且未手动暂停守护；必要时重启电脑端或手机端蓝牙后重试。',
+    items: [
+      '确认电脑与手机的蓝牙总开关均已开启，首次配对建议在 1 米内进行。',
+      'Windows 笔记本请查看状态栏或「技术诊断信息」，确认蓝牙适配器支持 BLE 外设角色（Peripheral Role）。',
+      '确认电脑端正在运行且未暂停守护，必要时开关一次蓝牙重试。',
     ],
   },
   {
-    title: '蓝牙连接失败',
-    checks: [
-      '确认手机端与电脑端版本协议一致，建议在下载中心将各端升级至同一最新公开版本。',
-      '避免在系统蓝牙设置里手动配对电脑的 BLE 广播通道，芝麻开门通过应用内加密 GATT 通道直接完成认证。',
-      '若长时间无法握手，可先在双方移除旧配对记录后重新扫码建立密钥。',
+    title: '蓝牙连接失败或配对超时',
+    items: [
+      '配对二维码具备 180 秒时效；超时后请在电脑端重新点击「生成配对二维码」。',
+      '请勿在系统蓝牙面板手动配对电脑的 BLE 通道，芝麻开门在应用内通过加密 GATT 直接认证。',
+      '确认电脑与手机已升级至同一最新公开版本，且系统时间无极端偏差。',
     ],
   },
   {
-    title: '设备无法配对',
-    checks: [
-      '配对二维码具有 180 秒时效限制；若已超时，请在电脑端重新点击「生成配对二维码」。',
-      '确认手机端已授予相机权限，并在光线清晰的环境下对准完整二维码区域。',
-      '确保电脑与手机系统时间无极端偏差，避免防重放签名校验失败。',
+    title: '权限未开启导致无法锁屏或自动解锁',
+    items: [
+      'macOS：在「系统设置 → 隐私与安全性 → 蓝牙」勾选芝麻开门；开启全自动解锁需额外授予「辅助功能」权限。',
+      'Android：授予「附近设备 / 蓝牙」与相机权限（Android 12+ 无需位置权限）。',
+      'iOS：在「系统设置 → 隐私与安全性 → 蓝牙」中允许「芝麻」后台运行。',
     ],
   },
   {
-    title: '权限未开启',
-    checks: [
-      'macOS：在「系统设置 → 隐私与安全性 → 蓝牙」中勾选芝麻开门；若使用全自动解锁，还需在「辅助功能」中授权。',
-      'Android：在应用权限中授予「附近设备 / 蓝牙」权限与扫码相机权限，并开启电池优化白名单。',
-      'iOS：在「系统设置 → 隐私与安全性 → 蓝牙」中开启「芝麻」权限，允许应用在后台保持蓝牙连接。',
-    ],
-  },
-  {
-    title: '连接中断或误触发',
-    checks: [
-      '国产 Android 机型务必在 App 内开启「后台防杀保活（忽略电池优化）」，并在多任务界面锁定应用卡片，防止息屏断连。',
-      '在工位存在金属支架、人体遮挡或墙体反射时，建议运行「两步实景标定」重新采集坐姿与离席信号阈值。',
-      '注意笔记本电池供电时默认仅浅休眠守候 20 分钟，且未接外屏合盖会按安全策略进入系统休眠。',
+    title: '息屏后断连或临界距离误触发',
+    items: [
+      '国产 Android 机型务必在 App 内开启「后台防杀保活（忽略电池优化）」，避免锁屏揣兜后系统冻结进程。',
+      '办公桌存在金属支架或隔断遮挡时，运行一次「两步实景标定」重新采集坐姿与离开信号阈值。',
+      '笔记本电池供电默认仅浅休眠守候 20 分钟，未接外屏合盖会按安全策略进入系统休眠。',
     ],
   },
   {
     title: '应用无法正常启动',
-    checks: [
-      'macOS：因开源版本采用本地签名，首次打开如提示「无法验证开发者」或「已损坏」，请在终端执行一次 xattr -cr /Applications/Suo.app。',
-      'Windows：请将 ZIP 完整解压至本地目录后再运行 SesameApp.exe，勿在压缩包预览窗口中直接双击启动。',
-      '如仍无法启动，请前往更新日志确认系统版本要求，或在联系我们页面反馈系统版本与报错信息。',
+    items: [
+      'macOS 开源本地签名版首次打开若提示「无法验证开发者」或「已损坏」，在终端执行一次 xattr -cr /Applications/Suo.app。',
+      'Windows 请先将 ZIP 完整解压至本地文件夹再双击 SesameApp.exe，勿在压缩包预览窗口直接运行。',
     ],
   },
 ];
@@ -66,401 +65,405 @@ const troubleshootingItems = [
 
 <BaseLayout
   title="使用指南"
-  description="芝麻开门（zhimakaimen）完整帮助与使用指南中心，包含入门准备、macOS / Windows / iOS / Android 分平台配置、跨平台配对与故障排查。"
+  description="芝麻开门（zhimakaimen）分平台快速上手指南，涵盖 macOS、Windows、iOS、Android 安装权限配置、跨平台配对标定与故障排查。"
   canonicalPath="/guide"
 >
   <section class="page-hero">
-    <div class="container">
+    <div class="container-narrow">
       <span class="eyebrow">User Guide</span>
-      <h1 class="page-hero-title">使用指南与帮助中心。</h1>
+      <h1 class="page-hero-title">三步上手，按平台查阅。</h1>
       <p class="page-hero-subtitle">
-        从首次安装、蓝牙与系统权限配置，到跨平台扫码认主与常见故障排查，所有步骤均对应当前真实实现。
+        选择你正在使用的设备平台即可查看对应安装、蓝牙权限配置与常见问题排查。
       </p>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container guide-layout">
-      <!-- Sticky Sidebar TOC -->
-      <aside class="guide-sidebar" aria-label="指南目录">
-        <div class="toc-card">
-          <p class="toc-title">目录导航</p>
-          <nav class="toc-nav">
-            {toc.map((item) => (
-              <a href={`#${item.id}`} class="toc-link">
-                {item.label}
-              </a>
-            ))}
-          </nav>
-          <div class="toc-foot">
-            <a href="/download" class="btn btn-secondary btn-sm toc-dl-btn">
-              前往下载中心
-            </a>
+  <!-- 3-Step Quick Start -->
+  <section class="section quick-section">
+    <div class="container-narrow">
+      <div class="grid-3 quick-grid">
+        {quickSteps.map((s) => (
+          <div class="card quick-card">
+            <span class="quick-num">{s.step}</span>
+            <h2>{s.title}</h2>
+            <p>{s.desc}</p>
           </div>
-        </div>
-      </aside>
-
-      <!-- Main Guide Content -->
-      <div class="guide-content">
-        <!-- 1. Getting Started -->
-        <article id="getting-started" class="guide-section card">
-          <span class="guide-kicker">01 · 入门指南</span>
-          <h2>开始使用前的准备</h2>
-          <p>
-            芝麻开门由<strong>电脑守护端（macOS / Windows）</strong>与<strong>手机钥匙伴侣端（iOS / Android）</strong>两部分组成。两端通过低功耗蓝牙（BLE）直接建立本地加密连接，无需注册云账号。
-          </p>
-
-          <h3>安装前准备</h3>
-          <ul>
-            <li>准备至少一台受支持的电脑（macOS 14+ Apple Silicon 或 Windows 10 2004+ / 11 x64）。</li>
-            <li>准备至少一台随身携带的手机（Android 10+ 或 iOS 17+）。</li>
-            <li>确认电脑与手机的蓝牙硬件工作正常并已打开蓝牙开关。</li>
-          </ul>
-
-          <h3>蓝牙权限说明</h3>
-          <p>
-            系统蓝牙权限仅用于建立电脑端与手机端之间的低功耗蓝牙连接、交换加密心跳与读取实时信号强度（RSSI）。Android 12 及以上版本明确声明了蓝牙权限不用于定位（<code>neverForLocation</code>），无需开启系统位置权限。
-          </p>
-
-          <h3>首次使用流程（3 步）</h3>
-          <ol>
-            <li>分别在电脑与手机上完成对应客户端安装并授予蓝牙权限。</li>
-            <li>在电脑端点击「生成配对二维码」，使用手机端「芝麻」扫码完成 32 字节本地共享密钥交换。</li>
-            <li>在电脑端选择合适的距离档位（默认推荐「中 · 3m」）或执行「两步实景标定」，即可开始日常守护。</li>
-          </ol>
-        </article>
-
-        <!-- 2. macOS Guide -->
-        <article id="macos" class="guide-section card">
-          <span class="guide-kicker">02 · macOS 指南</span>
-          <h2>macOS 安装、权限与使用</h2>
-          <p>适用于 macOS 14 Sonoma 及以上系统的 Apple Silicon（M 系列芯片）Mac。</p>
-
-          <h3>安装与首次启动</h3>
-          <ol>
-            <li>在<a href="/download#macos">下载中心</a>获取 <code>OpenSesame-macOS-arm64.dmg</code>，打开后将 <code>Suo.app</code> 拖入「应用程序」文件夹。</li>
-            <li>由于当前开源分发采用本地签名，若首次启动时系统提示「无法验证开发者」或「已损坏」，请在终端执行一次清除隔离属性命令：</li>
-          </ol>
-          <pre><code>xattr -cr /Applications/Suo.app</code></pre>
-
-          <h3>蓝牙权限与安全配置</h3>
-          <ul>
-            <li><strong>蓝牙权限（必需）</strong>：首次打开时允许应用使用蓝牙；如误点拒绝，可在「系统设置 → 隐私与安全性 → 蓝牙」中重新开启。</li>
-            <li><strong>全自动解锁与辅助功能（按需开启）</strong>：进入应用内「安全防护与自检」，按需开启「全自动解锁」、授予「辅助功能」权限并在本机系统登录钥匙串中保存开机密码。</li>
-            <li><strong>密钥存储说明</strong>：32 字节蓝牙配对密钥存于本机硬件绑定的 AES-256-GCM 加密库，日常重启与更新不再反复弹出确认框；开机登录密码仍严格留存在 macOS 系统钥匙串中，永不发往手机。</li>
-          </ul>
-        </article>
-
-        <!-- 3. Windows Guide -->
-        <article id="windows" class="guide-section card">
-          <span class="guide-kicker">03 · Windows 指南</span>
-          <h2>Windows 安装、模式选择与使用</h2>
-          <p>
-            适用于 Windows 10（2004 / Build 19041+）或 Windows 11 64 位（x64）设备，要求蓝牙 4.0+ 适配器支持 BLE 外设角色（Peripheral Role）。
-          </p>
-
-          <h3>安装与双模式说明</h3>
-          <p>解压 <code>OpenSesame-Windows-x64.zip</code> 至本地目录后，可根据安全偏好任选模式并随时切换：</p>
-          <ul>
-            <li>
-              <strong>模式 B · 免管理员便携版（开箱即用）</strong>：直接双击 <code>SesameApp.exe</code>。支持离开自动锁屏并熄屏、靠近自动点亮屏幕（可直接配合 Windows Hello 人脸/指纹或 PIN）。
-            </li>
-            <li>
-              <strong>模式 A · 全自动无感解锁</strong>：双击 <code>Install-ModeA-Admin.bat</code>（通过 UAC 确认一次管理员权限）安装 Session 0 后台服务与原生 C++ <code>ICredentialProviderV2</code> 锁屏解锁插件；随后在应用「安全防护与自检」切换至模式 A 并保存本机 Windows 登录凭据（经 Windows DPAPI 加密仅存本机），即可靠近直接解锁进桌面。如需卸载服务，运行 <code>Uninstall-ModeA-Admin.bat</code> 即可无缝回到模式 B。
-            </li>
-          </ul>
-
-          <h3>蓝牙与电源守护提示</h3>
-          <ul>
-            <li>如本机蓝牙适配器不支持 BLE 外设角色，应用会在状态栏与「技术诊断信息」中明确提示。</li>
-            <li>笔记本未接外接显示器合盖时会自动释放电源锁正常进入休眠，防止装包发热；电池供电下默认限时守候 20 分钟，可在设置中调整。</li>
-          </ul>
-        </article>
-
-        <!-- 4. iOS Guide -->
-        <article id="ios" class="guide-section card">
-          <span class="guide-kicker">04 · iOS 指南</span>
-          <h2>iOS 伴侣端「芝麻」配置与状态说明</h2>
-          <div class="callout callout-amber">
-            <strong>分发通道状态提示：</strong>
-            App Store 正式上架与 TestFlight 公开测试链接目前正在筹备中，正式开放前不会提供未生效的商店跳转步骤；以下为当前已确认可用的 Xcode 真机安装与日常使用流程。
-          </div>
-
-          <h3>当前安装方式（iOS 17+）</h3>
-          <ol>
-            <li>在安装有 Xcode 15/16 及以上的 Mac 上获取源码仓库 <a href={SITE.githubProductRepo} target="_blank" rel="noopener noreferrer">iOSCompanion 目录</a>，打开 <code>iOSCompanion/SuoCompanion.xcodeproj</code>。</li>
-            <li>在 <code>Signing &amp; Capabilities</code> 中选择个人 Apple ID（Personal Team），按需修改 Bundle Identifier。</li>
-            <li>使用数据线连接 iPhone，选择真机目标后按 <code>⌘R</code> 编译安装，并在 iPhone「设置 → 通用 → VPN 与设备管理」中信任对应证书。</li>
-          </ol>
-
-          <h3>蓝牙权限与基础使用</h3>
-          <ul>
-            <li>首次启动时允许蓝牙与相机权限，扫描电脑端配对二维码即可完成绑定。</li>
-            <li>支持在主界面使用 Face ID / Touch ID 一键远程开门或手动锁屏，并可点右上角添加多台 Mac 与 Windows 电脑。</li>
-            <li>待 App Store / TestFlight 上线后，本节将同步更新为商店一键安装流程。</li>
-          </ul>
-        </article>
-
-        <!-- 5. Android Guide -->
-        <article id="android" class="guide-section card">
-          <span class="guide-kicker">05 · Android 指南</span>
-          <h2>Android 伴侣端「芝麻」安装与保活</h2>
-          <p>适用于 Android 10（API 29）及以上设备，免谷歌服务框架，支持离线扫码与应用内更新。</p>
-
-          <h3>安装与权限配置</h3>
-          <ol>
-            <li>在<a href="/download#android">下载中心</a>下载 <code>OpenSesame-Android.apk</code> 并完成安装（按系统提示允许安装来源）。</li>
-            <li>打开「芝麻」后授予蓝牙（附近设备）与相机权限（Android 12+ 无需位置权限）。</li>
-            <li>点击「扫码认主电脑」扫描 Mac 或 Windows 端二维码完成本地绑定。</li>
-          </ol>
-
-          <h3>后台保活建议（强烈推荐）</h3>
-          <p>
-            部分手机系统（如小米、华为、OPPO、vivo 等）默认会在息屏后积极限制后台蓝牙进程。建议在 App 内直接点击<strong>「后台防杀保活 → 去开启」</strong>将「芝麻」加入忽略电池优化白名单，以提升锁屏揣兜后的连接连续性。
-          </p>
-        </article>
-
-        <!-- 6. Cross-Platform Guide -->
-        <article id="cross-platform" class="guide-section card">
-          <span class="guide-kicker">06 · 跨平台连接指南</span>
-          <h2>多设备配对与距离标定</h2>
-
-          <h3>跨平台认主流程</h3>
-          <ol>
-            <li>在任意一台已安装芝麻开门的 MacBook 或 Windows 电脑上打开「设备认主 / 扫码配对」，点击「生成配对二维码」。</li>
-            <li>打开 iPhone 或 Android 手机上的「芝麻」，点击「扫码认主电脑」或顶部「+ 添加电脑」扫描屏幕二维码。</li>
-            <li>约数秒内双方即完成 32 字节本地加密绑定，无需任何云账号登录或同一厂商生态限制。</li>
-          </ol>
-
-          <h3>一台手机同时守护多台电脑</h3>
-          <p>
-            在已绑定一台电脑的基础上，重复上述扫码步骤即可继续添加其他 MacBook 或 Windows 笔记本。手机端会并发维持各台已绑定电脑的加密蓝牙心跳，并在界面清晰展示每台电脑的连接状态。
-          </p>
-
-          <h3>距离预设与两步实景标定</h3>
-          <ul>
-            <li>内置 <strong>近（约 1m）/ 中（约 3m，推荐）/ 远（约 5m）</strong> 三档预设，并包含 <code>8~10 dB</code> 返回回差防止临界反复切换。</li>
-            <li>若你的办公环境存在隔断或金属遮挡，可在电脑端进入「两步实景标定」，分别在正常坐姿位置与期望锁屏的离开位置实测信号强度，自动生成更贴合现场的触发阈值。</li>
-          </ul>
-        </article>
-
-        <!-- 7. Troubleshooting -->
-        <article id="troubleshooting" class="guide-section card">
-          <span class="guide-kicker">07 · 故障排查</span>
-          <h2>常见问题与排查思路</h2>
-          <p>遇到连接或权限异常时，可按以下六个常见场景逐项核对：</p>
-
-          <div class="trouble-grid">
-            {troubleshootingItems.map((item) => (
-              <div class="trouble-card">
-                <h3>{item.title}</h3>
-                <ul>
-                  {item.checks.map((c) => (
-                    <li>{c}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-
-          <div class="callout guide-help-footer">
-            以上步骤仍未能解决你的问题？请前往 <a href="/contact">联系我们</a> 页面提交设备型号、操作系统版本与现象描述，帮助我们持续完善跨平台适配。
-          </div>
-        </article>
+        ))}
       </div>
+    </div>
+  </section>
+
+  <!-- 4-Platform Tabbed Setup Guide -->
+  <section class="section section-subtle guide-tabs-section">
+    <div class="container-narrow">
+      <div class="guide-head">
+        <h2>分平台安装与权限指南</h2>
+        <a href="/#download" class="guide-dl-link">前往首页下载安装包 →</a>
+      </div>
+
+      <div class="guide-tabs" role="tablist" aria-label="切换平台使用指南">
+        <button type="button" role="tab" class="guide-tab is-active" aria-selected="true" data-guide-tab="macos">
+          macOS
+        </button>
+        <button type="button" role="tab" class="guide-tab" aria-selected="false" data-guide-tab="windows">
+          Windows
+        </button>
+        <button type="button" role="tab" class="guide-tab" aria-selected="false" data-guide-tab="ios">
+          iOS
+        </button>
+        <button type="button" role="tab" class="guide-tab" aria-selected="false" data-guide-tab="android">
+          Android
+        </button>
+      </div>
+
+      <!-- macOS Panel -->
+      <article id="macos" class="card guide-panel" role="tabpanel" data-guide-panel="macos">
+        <h3>macOS（macOS 14 Sonoma+ · Apple Silicon）</h3>
+        <ol>
+          <li>在首页<a href="/#macos">下载中心</a>获取 <code>OpenSesame-macOS-arm64.dmg</code>，将 <code>Suo.app</code> 拖入「应用程序」。</li>
+          <li>因开源版本采用本地签名，首次打开若提示「无法验证开发者」或「已损坏」，在终端执行一次：</li>
+        </ol>
+        <pre><code>xattr -cr /Applications/Suo.app</code></pre>
+        <ul>
+          <li><strong>蓝牙权限（必需）</strong>：首次打开允许使用蓝牙；误拒后可在「系统设置 → 隐私与安全性 → 蓝牙」重新开启。</li>
+          <li><strong>全自动解锁（可选）</strong>：进入「安全防护与自检」按需开启并授予「辅助功能」权限，开机密码保存在 macOS 系统登录钥匙串，永不发往手机。</li>
+          <li><strong>零弹窗密钥库</strong>：32 字节蓝牙配对密钥存于本机硬件绑定 AES-256-GCM 加密库，日常退出重启与更新不再反复弹钥匙串框。</li>
+        </ul>
+      </article>
+
+      <!-- Windows Panel -->
+      <article id="windows" class="card guide-panel" role="tabpanel" hidden data-guide-panel="windows">
+        <h3>Windows（Windows 10 2004+ / Windows 11 x64）</h3>
+        <p class="panel-lead">
+          要求蓝牙 4.0+ 适配器支持 BLE 外设角色（Peripheral Role）。解压 <code>OpenSesame-Windows-x64.zip</code> 后，同一包内两种模式随时切换：
+        </p>
+        <ul>
+          <li><strong>模式 B · 免管理员便携版（推荐先体验）</strong>：直接双击 <code>SesameApp.exe</code>，支持离开自动锁屏熄屏、走近自动点亮屏幕（可直接配合 Windows Hello 或 PIN）。</li>
+          <li><strong>模式 A · 全自动无感解锁</strong>：双击 <code>Install-ModeA-Admin.bat</code>（确认一次管理员权限）安装 Session 0 后台服务与原生 C++ <code>ICredentialProviderV2</code> 锁屏插件，在设置保存本机 Windows 凭据（仅经 DPAPI 加密存本机）即可走近直接进桌面。卸载运行 <code>Uninstall-ModeA-Admin.bat</code> 即可无缝回退模式 B。</li>
+          <li><strong>笔记本电源防护</strong>：未接外屏合盖自动释放电源锁正常休眠；电池供电下默认限时守候 20 分钟，可在设置中调整。</li>
+        </ul>
+      </article>
+
+      <!-- iOS Panel -->
+      <article id="ios" class="card guide-panel" role="tabpanel" hidden data-guide-panel="ios">
+        <h3>iOS 伴侣端「芝麻」（iOS 17.0+）</h3>
+        <div class="callout callout-amber">
+          <strong>分发状态说明：</strong>
+          App Store 正式版与 TestFlight 公开测试链接正在筹备中；商店上线前，可通过公开源码在 Xcode 真机编译体验。
+        </div>
+        <ol>
+          <li>在安装有 Xcode 15/16+ 的 Mac 上获取源码仓库 <a href={SITE.githubProductRepo} target="_blank" rel="noopener noreferrer">iOSCompanion 目录</a>，打开 <code>iOSCompanion/SuoCompanion.xcodeproj</code>。</li>
+          <li>在 <code>Signing &amp; Capabilities</code> 中选择个人 Apple ID（Personal Team），按需修改 Bundle Identifier。</li>
+          <li>数据线连接 iPhone，选择真机目标按 <code>⌘R</code> 安装，并在「设置 → 通用 → VPN 与设备管理」信任证书。</li>
+          <li>打开应用授予蓝牙与相机权限，扫描电脑端二维码即可开始守护，支持 Face ID 一键开门与多台电脑并发添加。</li>
+        </ol>
+      </article>
+
+      <!-- Android Panel -->
+      <article id="android" class="card guide-panel" role="tabpanel" hidden data-guide-panel="android">
+        <h3>Android 伴侣端「芝麻」（Android 10+）</h3>
+        <ol>
+          <li>在首页<a href="/#android">下载中心</a>获取 <code>OpenSesame-Android.apk</code>（免谷歌服务框架）并安装。</li>
+          <li>打开应用授予蓝牙（附近设备）与相机权限（Android 12+ 声明了 <code>neverForLocation</code>，无需位置权限）。</li>
+          <li>点击「扫码认主电脑」扫描 Mac 或 Windows 端二维码，并可随时点「+ 添加电脑」同时守护多台设备。</li>
+        </ol>
+        <div class="callout callout-accent">
+          <strong>国产机型保活提示：</strong>
+          小米、华为、OPPO、vivo 等机型请在 App 内点击「后台防杀保活 → 去开启」（忽略电池优化），确保锁屏揣兜不断连。
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Cross-Platform Calibration + Troubleshooting -->
+  <section id="troubleshooting" class="section">
+    <div class="container-narrow space-stack">
+      <div id="cross-platform" class="card calibration-card">
+        <h2>跨平台协同与两步实景标定</h2>
+        <p>
+          一部 iPhone 或 Android「芝麻」可同时绑定多台 MacBook 与 Windows 笔记本。除内置 <strong>近（约 1m）/ 中（约 3m，推荐）/ 远（约 5m）</strong> 三档预设（含 <code>8~10 dB</code> 回差死区）外，可在电脑端执行「两步实景标定」，分别实测坐姿与离席信号强度以贴合你的办公环境。
+        </p>
+      </div>
+
+      <div>
+        <h2 class="trouble-heading">常见问题排查</h2>
+        <div class="trouble-list">
+          {troubleshooting.map((item) => (
+            <details class="trouble-item">
+              <summary class="trouble-summary">
+                <span>{item.title}</span>
+                <span class="trouble-plus" aria-hidden="true">+</span>
+              </summary>
+              <ul>
+                {item.items.map((line) => (
+                  <li>{line}</li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
+      </div>
+
+      <p class="guide-feedback-note">
+        仍有疑问或遇到机型适配问题？欢迎前往{' '}
+        <a href={SITE.githubIssuesUrl} target="_blank" rel="noopener noreferrer">
+          GitHub Issues ↗
+        </a>{' '}
+        附带系统版本与现象反馈。
+      </p>
     </div>
   </section>
 </BaseLayout>
 
+<script is:inline>
+  (() => {
+    const tabs = document.querySelectorAll('[data-guide-tab]');
+    const panels = document.querySelectorAll('[data-guide-panel]');
+    if (!tabs.length || !panels.length) return;
+    const validIds = ['macos', 'windows', 'ios', 'android'];
+
+    const selectTab = (id) => {
+      if (!validIds.includes(id)) return;
+      tabs.forEach((tab) => {
+        const active = tab.getAttribute('data-guide-tab') === id;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      panels.forEach((panel) => {
+        const active = panel.getAttribute('data-guide-panel') === id;
+        if (active) panel.removeAttribute('hidden');
+        else panel.setAttribute('hidden', '');
+      });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const id = tab.getAttribute('data-guide-tab');
+        if (id) selectTab(id);
+      });
+    });
+
+    const hashId = window.location.hash.replace('#', '').toLowerCase();
+    if (validIds.includes(hashId)) {
+      selectTab(hashId);
+    }
+  })();
+</script>
+
 <style>
-  .guide-layout {
-    display: grid;
-    grid-template-columns: 240px minmax(0, 1fr);
-    gap: clamp(1.5rem, 3.5vw, 3rem);
-    align-items: start;
+  .quick-section {
+    padding-block: clamp(2.5rem, 5vw, 3.75rem);
   }
 
-  .guide-sidebar {
-    position: sticky;
-    top: calc(var(--header-height) + 24px);
+  .quick-card {
+    padding: 1.35rem;
   }
 
-  .toc-card {
-    padding: 1.25rem;
-    border-radius: var(--radius-lg);
-    background: var(--bg-subtle);
-    border: 1px solid var(--border);
-  }
-
-  .toc-title {
-    margin: 0 0 0.75rem;
+  .quick-num {
+    display: inline-block;
+    font-family: var(--font-mono);
     font-size: 0.78rem;
     font-weight: 650;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
+    color: var(--accent);
+    margin-bottom: 0.55rem;
   }
 
-  .toc-nav {
+  .quick-card h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 640;
+  }
+
+  .quick-card p {
+    margin: 0.45rem 0 0;
+    font-size: 0.885rem;
+    line-height: 1.66;
+    color: var(--ink-muted);
+  }
+
+  .guide-tabs-section {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .guide-head {
     display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 1.35rem;
   }
 
-  .toc-link {
-    padding: 0.5rem 0.7rem;
-    border-radius: var(--radius-xs);
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--ink-secondary);
+  .guide-head h2 {
+    margin: 0;
+    font-size: clamp(1.4rem, 2.8vw, 1.75rem);
+    font-weight: 650;
+    letter-spacing: -0.025em;
+  }
+
+  .guide-dl-link {
+    font-size: 0.88rem;
+    font-weight: 520;
+    color: var(--accent);
+  }
+
+  .guide-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.35rem;
+    padding: 0.35rem;
+    border-radius: var(--radius-md);
+    background: rgba(29, 29, 31, 0.055);
+    margin-bottom: 1.25rem;
+  }
+
+  .guide-tab {
+    min-height: 42px;
+    border: none;
+    border-radius: calc(var(--radius-md) - 4px);
+    background: transparent;
+    font-size: 0.9rem;
+    font-weight: 560;
+    color: var(--ink-muted);
+    cursor: pointer;
     transition:
       background-color var(--duration-fast) var(--ease-out),
       color var(--duration-fast) var(--ease-out);
   }
 
-  .toc-link:hover {
-    background: rgba(29, 29, 31, 0.06);
+  .guide-tab.is-active {
+    background: #ffffff;
     color: var(--ink);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.07);
   }
 
-  .toc-foot {
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border);
+  .guide-panel {
+    padding: clamp(1.5rem, 3vw, 2.15rem);
   }
 
-  .toc-dl-btn {
-    width: 100%;
-  }
-
-  .guide-content {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
-  .guide-section {
-    padding: clamp(1.5rem, 3vw, 2.25rem);
-  }
-
-  .guide-kicker {
-    display: inline-block;
-    font-size: 0.76rem;
+  .guide-panel h3 {
+    margin: 0 0 0.85rem;
+    font-size: 1.2rem;
     font-weight: 650;
-    color: var(--accent);
-    letter-spacing: 0.03em;
-    margin-bottom: 0.55rem;
   }
 
-  .guide-section h2 {
-    margin: 0;
-    font-size: clamp(1.35rem, 2.5vw, 1.7rem);
-    font-weight: 650;
-    letter-spacing: -0.025em;
-  }
-
-  .guide-section h3 {
-    margin: 1.5rem 0 0.55rem;
-    font-size: 1.02rem;
-    font-weight: 620;
-    color: var(--ink);
-  }
-
-  .guide-section p {
-    margin: 0.75rem 0 0;
-    font-size: 0.945rem;
-    line-height: 1.75;
+  .panel-lead {
+    margin: 0 0 0.85rem;
+    font-size: 0.935rem;
+    line-height: 1.72;
     color: var(--ink-secondary);
   }
 
-  .guide-section ul,
-  .guide-section ol {
+  .guide-panel ol,
+  .guide-panel ul {
     margin: 0.65rem 0 0;
     padding-left: 1.25rem;
-    font-size: 0.94rem;
-    line-height: 1.75;
+    font-size: 0.935rem;
+    line-height: 1.74;
     color: var(--ink-secondary);
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    gap: 0.42rem;
   }
 
-  .guide-section a {
+  .guide-panel a {
     color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 3px;
-    text-decoration-color: rgba(0, 102, 204, 0.3);
   }
 
-  .guide-section a:hover {
-    text-decoration-color: var(--accent);
-  }
-
-  .guide-section .callout {
+  .guide-panel .callout {
     margin-top: 1rem;
   }
 
-  .trouble-grid {
-    margin-top: 1.2rem;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
+  .space-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
   }
 
-  .trouble-card {
-    padding: 1.15rem 1.25rem;
-    border-radius: var(--radius-md);
-    background: var(--bg-subtle);
-    border: 1px solid var(--border);
+  .calibration-card h2 {
+    margin: 0 0 0.6rem;
+    font-size: 1.22rem;
+    font-weight: 650;
   }
 
-  .trouble-card h3 {
-    margin: 0 0 0.5rem;
-    font-size: 0.96rem;
-    font-weight: 640;
-  }
-
-  .trouble-card ul {
+  .calibration-card p {
     margin: 0;
-    font-size: 0.875rem;
-    line-height: 1.66;
+    font-size: 0.935rem;
+    line-height: 1.74;
+    color: var(--ink-secondary);
+  }
+
+  .trouble-heading {
+    margin: 0 0 1rem;
+    font-size: 1.3rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .trouble-list {
+    border-top: 1px solid var(--border);
+  }
+
+  .trouble-item {
+    border-bottom: 1px solid var(--border);
+    padding-block: 1rem;
+  }
+
+  .trouble-summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.97rem;
+    font-weight: 580;
+    color: var(--ink);
+  }
+
+  .trouble-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .trouble-plus {
+    font-size: 1.15rem;
+    color: var(--ink-faint);
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .trouble-item[open] .trouble-plus {
+    transform: rotate(45deg);
+    color: var(--ink);
+  }
+
+  .trouble-item ul {
+    margin: 0.7rem 0 0;
+    padding-left: 1.25rem;
+    font-size: 0.91rem;
+    line-height: 1.72;
+    color: var(--ink-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+  }
+
+  .guide-feedback-note {
+    margin: 0;
+    font-size: 0.885rem;
     color: var(--ink-muted);
   }
 
-  .guide-help-footer {
-    margin-top: 1.35rem;
+  .guide-feedback-note a {
+    color: var(--accent);
+    font-weight: 540;
   }
 
-  @media (max-width: 920px) {
-    .guide-layout {
-      grid-template-columns: 1fr;
-    }
-
-    .guide-sidebar {
-      position: static;
-    }
-
-    .toc-nav {
-      flex-direction: row;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .toc-link {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      padding: 0.4rem 0.75rem;
-      font-size: 0.82rem;
-    }
-
-    .toc-foot {
-      display: none;
-    }
-  }
-
-  @media (max-width: 680px) {
-    .trouble-grid {
-      grid-template-columns: 1fr;
+  @media (max-width: 600px) {
+    .guide-tabs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>

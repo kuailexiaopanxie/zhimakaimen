@@ -1,58 +1,44 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Hero from '@components/Hero.astro';
-import PlatformCard from '@components/PlatformCard.astro';
-import CtaBanner from '@components/CtaBanner.astro';
+import DownloadDock from '@components/DownloadDock.astro';
 import { SITE } from '@data/site';
-import { PLATFORMS } from '@data/platforms';
 import { LATEST_RELEASE } from '@data/downloads';
 
-const values = [
+const pillars = [
   {
-    index: '01',
-    title: '跨平台设备协同',
-    description:
-      '打破单一操作系统生态边界。一台 iPhone 或 Android「芝麻」手机，可同时绑定并守护多台 MacBook 与 Windows 电脑，彻底解耦云账号。',
-    tag: '一机多控 · 零云账号',
+    index: '01 · 跨平台',
+    title: '一部手机，同守多台电脑',
+    body: '无需绑定同一厂商生态或云端账号。一部 iPhone 或 Android「芝麻」手机，可同时绑定并守护多台 MacBook 与 Windows 笔记本。',
   },
   {
-    index: '02',
-    title: '纯本地加密蓝牙连接',
-    description:
-      '首次通过 180 秒限时光学二维码在设备间交换 32 字节本地共享密钥，日常以低功耗蓝牙加密心跳与 HMAC-SHA256 防重放签名保持连接。',
-    tag: 'BLE GATT · 本机密钥库',
+    index: '02 · 纯本地加密',
+    title: '扫码认主，零云端中转',
+    body: '180 秒限时光学二维码现场交换 32 字节本地共享密钥，配合动态心跳与 HMAC-SHA256 防重放签名，凭据严格保存在本机安全存储。',
   },
   {
-    index: '03',
-    title: '自动化与防误锁守护',
-    description:
-      '起身离开自动关门锁屏，回到工位自然唤醒或解锁。融合键鼠操作防误锁、视频会议/全屏暂缓、合盖休眠释放与电池限时守候机制。',
-    tag: '离席锁屏 · 场景感知',
-  },
-  {
-    index: '04',
-    title: '简洁克制的使用体验',
-    description:
-      '内置近/中/远三档预设与两步实景距离标定，桌面端轻量化常驻菜单栏与系统托盘；支持手动锁屏冷却与连续失败熔断保护。',
-    tag: '轻量原生 · 安全可控',
+    index: '03 · 不打扰',
+    title: '懂专注，更懂笔记本续航',
+    body: '打字操作、视频会议与全屏演示期间绝不误锁，未接外屏合盖即释放电源锁正常休眠，内置近/中/远三档预设与两步实景标定。',
   },
 ];
 
-const steps = [
+const faqs = [
   {
-    step: 'STEP 01',
-    title: '光学二维码认主',
-    body: '电脑端生成 180 秒限时配对二维码，手机端「芝麻」离线扫码完成 32 字节本地密钥交换，无需注册账号，不经由云端中转。',
+    q: '需要注册账号或联网才能使用吗？',
+    a: '不需要。设备认主通过现场 180 秒限时二维码直接交换 32 字节本地共享密钥，日常守护仅通过低功耗蓝牙在设备间近场加密通信，无需云端中转。',
   },
   {
-    step: 'STEP 02',
-    title: '动态加密心跳与滤波',
-    body: '通过低功耗蓝牙持续交换防重放签名心跳，结合滑动中值与一维卡尔曼滤波平滑信号抖动，并融合本机键鼠活跃状态避免打字误锁。',
+    q: '一台手机可以同时守护 MacBook 和 Windows 吗？',
+    a: '可以。无论使用 Android 还是 iOS 伴侣端「芝麻」，都可以随时添加并同时守护多台不同系统的电脑，并支持在手机端一键远程锁屏或开门。',
   },
   {
-    step: 'STEP 03',
-    title: '离开自动锁，归来自然开',
-    body: '携带手机离开电脑后自动进入安全锁屏状态；回到工位自动点亮屏幕或按所选安全模式完成无感解锁，让离开与回归都从容自然。',
+    q: 'Windows 便携模式 B 和全自动模式 A 有什么区别？',
+    a: '同一个安装包已同时内置两种模式，随时可切换。模式 B 无需管理员权限，双击即用，离开自动锁屏熄屏、走近自动亮屏；模式 A 通过原生锁屏解锁插件实现走近直接解锁进入桌面。',
+  },
+  {
+    q: '蓝牙感应会不会误触发？iOS 版何时上架商店？',
+    a: '客户端内置中值 + 卡尔曼滤波、回差死区、键鼠活跃防误锁与手动锁屏冷却保护，且提供两步实景标定以适应真实工位环境。iOS App Store 与 TestFlight 渠道正在筹备中，目前可通过公开源码在 Xcode 真机体验。',
   },
 ];
 
@@ -77,181 +63,155 @@ const structuredData = {
 >
   <Hero />
 
-  <!-- Core Value Showcase -->
-  <section class="section">
+  <!-- Three Minimalist Value Pillars -->
+  <section class="section pillars-section">
     <div class="container">
-      <div class="section-header centered">
-        <span class="eyebrow">Core Value</span>
-        <h2 class="section-title">让设备之间的守护，像呼吸一样自然。</h2>
-        <p class="section-lead">
-          不依赖云账号，不打扰日常专注。芝麻开门把复杂的蓝牙信号处理与系统安全机制藏在幕后，只把安心留给你。
-        </p>
-      </div>
-
-      <div class="grid-2 value-grid">
-        {values.map((item) => (
-          <article class="card value-card">
-            <div class="value-top">
-              <span class="value-index">{item.index}</span>
-              <span class="value-tag">{item.tag}</span>
-            </div>
-            <h3 class="value-title">{item.title}</h3>
-            <p class="value-desc">{item.description}</p>
+      <div class="grid-3 pillars-grid">
+        {pillars.map((item) => (
+          <article class="pillar-item">
+            <span class="pillar-index">{item.index}</span>
+            <h2 class="pillar-title">{item.title}</h2>
+            <p class="pillar-body">{item.body}</p>
           </article>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Restrained Obsidian Architecture Spotlight -->
-  <section class="section section-dark">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">How It Works</span>
-        <h2 class="section-title">三步建立只属于你的近场信任。</h2>
-        <p class="section-lead">
-          所有配对密钥与解锁凭据均按操作系统原生安全机制保存在本机，用简洁透明的工程架构守护隐私边界。
-        </p>
+  <!-- Unified 4-Platform Interactive Download Dock -->
+  <DownloadDock />
+
+  <!-- Concise FAQ -->
+  <section id="faq" class="section faq-section">
+    <div class="container-narrow">
+      <div class="faq-header">
+        <h2 class="faq-title">常见问题</h2>
+        <a href="/guide" class="faq-guide-link">阅读完整使用与排错指南 →</a>
       </div>
 
-      <div class="grid-3 flow-grid">
-        {steps.map((s) => (
-          <article class="flow-card">
-            <span class="flow-step">{s.step}</span>
-            <h3 class="flow-title">{s.title}</h3>
-            <p class="flow-body">{s.body}</p>
-          </article>
-        ))}
-      </div>
-
-      <div class="dark-strip-footer">
-        <a href="/product#principles" class="dark-link">
-          深入了解蓝牙协同与安全防护原理 →
-        </a>
-        <a href="/privacy" class="dark-link">
-          查看隐私与本机存储说明 →
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Equal Four-Platform Showcase -->
-  <section class="section section-subtle">
-    <div class="container">
-      <div class="section-header centered">
-        <span class="eyebrow">Cross-Platform</span>
-        <h2 class="section-title">四大平台，同等重视。</h2>
-        <p class="section-lead">
-          无论你的主力工作设备是 MacBook 还是 Windows 笔记本，无论随身携带的是 iPhone 还是 Android 手机，芝麻开门都以统一协议为你协同守护。
-        </p>
-      </div>
-
-      <div class="grid-4">
-        {PLATFORMS.map((platform) => (
-          <PlatformCard platform={platform} showGuideLink />
+      <div class="faq-list">
+        {faqs.map((faq) => (
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>{faq.q}</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">{faq.a}</p>
+          </details>
         ))}
       </div>
     </div>
   </section>
-
-  <!-- Bottom Brand CTA -->
-  <CtaBanner />
 </BaseLayout>
 
 <style>
-  .value-card {
-    display: flex;
-    flex-direction: column;
-    padding: clamp(1.6rem, 3vw, 2.2rem);
+  .pillars-section {
+    border-top: 1px solid var(--border);
+    padding-block: clamp(3.5rem, 6.5vw, 5.25rem);
   }
 
-  .value-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin-bottom: 1.25rem;
+  .pillars-grid {
+    gap: clamp(1.75rem, 3.5vw, 3rem);
   }
 
-  .value-index {
+  .pillar-index {
+    display: inline-block;
     font-family: var(--font-mono);
-    font-size: 0.82rem;
-    font-weight: 650;
-    color: var(--ink-faint);
+    font-size: 0.78rem;
+    font-weight: 620;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
   }
 
-  .value-tag {
-    padding: 0.24rem 0.7rem;
-    border-radius: var(--radius-pill);
-    background: var(--bg-subtle);
-    border: 1px solid var(--border);
-    font-size: 0.76rem;
-    font-weight: 540;
-    color: var(--ink-secondary);
-  }
-
-  .value-title {
+  .pillar-title {
     margin: 0;
-    font-size: 1.28rem;
+    font-size: 1.22rem;
     font-weight: 650;
     letter-spacing: -0.02em;
     color: var(--ink);
   }
 
-  .value-desc {
-    margin: 0.75rem 0 0;
-    font-size: 0.95rem;
-    line-height: 1.72;
+  .pillar-body {
+    margin: 0.65rem 0 0;
+    font-size: 0.935rem;
+    line-height: 1.74;
     color: var(--ink-muted);
   }
 
-  .flow-card {
-    padding: clamp(1.5rem, 2.6vw, 2rem);
-    border-radius: var(--radius-lg);
-    background: var(--bg-dark-elevated);
-    border: 1px solid var(--border-dark);
+  .faq-section {
+    padding-block: clamp(3.5rem, 6.5vw, 5.25rem);
   }
 
-  .flow-step {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: #60a5fa;
-    margin-bottom: 0.9rem;
-  }
-
-  .flow-title {
-    margin: 0;
-    font-size: 1.2rem;
-    font-weight: 620;
-    letter-spacing: -0.015em;
-    color: #ffffff;
-  }
-
-  .flow-body {
-    margin: 0.75rem 0 0;
-    font-size: 0.925rem;
-    line-height: 1.72;
-    color: var(--ink-on-dark-muted);
-  }
-
-  .dark-strip-footer {
-    margin-top: 2.25rem;
+  .faq-header {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem 2rem;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 1.5rem;
   }
 
-  .dark-link {
-    font-size: 0.9375rem;
+  .faq-title {
+    margin: 0;
+    font-size: clamp(1.45rem, 3vw, 1.9rem);
+    font-weight: 650;
+    letter-spacing: -0.025em;
+  }
+
+  .faq-guide-link {
+    font-size: 0.885rem;
     font-weight: 520;
-    color: #93c5fd;
-    transition: color var(--duration-fast) var(--ease-out);
+    color: var(--accent);
   }
 
-  .dark-link:hover {
-    color: #ffffff;
+  .faq-guide-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .faq-list {
+    border-top: 1px solid var(--border);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    padding-block: 1.15rem;
+  }
+
+  .faq-question {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.98rem;
+    font-weight: 580;
+    color: var(--ink);
+  }
+
+  .faq-question::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-plus {
+    font-size: 1.2rem;
+    line-height: 1;
+    color: var(--ink-faint);
+    transition: transform var(--duration-fast) var(--ease-out);
+    flex-shrink: 0;
+  }
+
+  .faq-item[open] .faq-plus {
+    transform: rotate(45deg);
+    color: var(--ink);
+  }
+
+  .faq-answer {
+    margin: 0.75rem 0 0;
+    font-size: 0.925rem;
+    line-height: 1.74;
+    color: var(--ink-muted);
+    max-width: 68ch;
   }
 </style>

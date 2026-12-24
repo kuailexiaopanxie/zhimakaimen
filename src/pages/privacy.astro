@@ -139,7 +139,7 @@ import { SITE } from '@data/site';
         ) : (
           <p class="pending-note">
             <span class="pending-tag">待确认</span>
-            官方隐私联系邮箱尚未最终启用（将在 <code>src/data/site.ts</code> 配置确认后自动展示）。当前可先通过 <a href="/contact">联系我们</a> 页面中的公开沟通渠道与我们取得联系。
+            官方隐私联系邮箱尚未最终启用（将在 <code>src/data/site.ts</code> 配置确认后自动展示）。当前可先通过 <a href={SITE.githubIssuesUrl} target="_blank" rel="noopener noreferrer">GitHub 公开反馈通道 ↗</a> 与我们取得联系。
           </p>
         )}
       </article>

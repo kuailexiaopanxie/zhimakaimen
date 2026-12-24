@@ -244,7 +244,7 @@ export const PLATFORMS: Platform[] = [
     guideUrl: '/guide#ios',
     requirements: 'iOS 17.0 及以上 iPhone；当前阶段需使用 Mac + Xcode 15/16 签名安装',
     description:
-      '随身携带的智能蓝牙钥匙「芝麻」，彻底解耦 iCloud 账号，一部 iPhone 可同时守护多台 MacBook 与 Windows 电脑。',
+      '随身携带的智能蓝牙钥匙「芝麻」，无需绑定云端账号，一部 iPhone 可同时守护多台 MacBook 与 Windows 电脑。',
     highlights: [
       '支持 Face ID / Touch ID 一键远程开门与手动锁屏',
       '支持 180 秒限时光学二维码离线认主，32 字节密钥仅存本机钥匙串',

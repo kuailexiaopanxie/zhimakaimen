@@ -1,0 +1,586 @@
+---
+import BrandMark from './BrandMark.astro';
+import {
+  PLATFORMS,
+  STATUS_META,
+  getPlatformAction,
+} from '@data/platforms';
+import { LATEST_RELEASE } from '@data/downloads';
+---
+
+<section id="download" class="section section-subtle download-section">
+  <div class="container-narrow">
+    <div class="section-header centered dock-header">
+      <span class="eyebrow">Download</span>
+      <h2 class="section-title">选择你的平台，即刻开始。</h2>
+      <p class="section-lead">
+        覆盖 macOS、Windows、iOS 与 Android。所有状态与安装包均如实呈现，绝不提供虚假链接。
+      </p>
+    </div>
+
+    <!-- Equal 4-Platform Segmented Selector -->
+    <div class="dock-tabs" role="tablist" aria-label="选择下载平台">
+      {PLATFORMS.map((p, idx) => {
+        const st = STATUS_META[p.status];
+        return (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${p.id}`}
+            aria-controls={`panel-${p.id}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            class:list={['dock-tab', { 'is-active': idx === 0 }]}
+            data-dock-tab={p.id}
+          >
+            <span class={`dock-dot dock-dot--${st.tone}`} aria-hidden="true"></span>
+            <span class="dock-tab-name">{p.name}</span>
+          </button>
+        );
+      })}
+    </div>
+
+    <!-- Focused Single-Platform Panels -->
+    <div class="dock-panels">
+      {PLATFORMS.map((platform, idx) => {
+        const st = STATUS_META[platform.status];
+        const action = getPlatformAction(platform);
+        return (
+          <article
+            id={`panel-${platform.id}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${platform.id}`}
+            class="card dock-panel"
+            hidden={idx !== 0}
+            data-dock-panel={platform.id}
+          >
+            <div class="dock-panel-top">
+              <div class="dock-identity">
+                <BrandMark variant={platform.appBadge} size={52} framed />
+                <div class="dock-title-group">
+                  <div class="dock-title-row">
+                    <h3>{platform.name}</h3>
+                    <span class={`status-badge status-badge--${st.tone}`}>
+                      {platform.version ? `${st.shortLabel} · v${platform.version}` : st.label}
+                    </span>
+                  </div>
+                  <p class="dock-os">{platform.appRole} · {platform.operatingSystem}</p>
+                </div>
+              </div>
+
+              <div class="dock-cta-col">
+                {action.disabled ? (
+                  <button type="button" class="btn btn-disabled" disabled>
+                    {action.label}
+                  </button>
+                ) : action.external ? (
+                  <a
+                    href={action.href}
+                    class="btn btn-primary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M8 2.5v8m0 0L4.75 7.25M8 10.5l3.25-3.25M3 13h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>
+                      {action.label}
+                      {platform.fileSize ? `（${platform.fileSize}）` : ''}
+                    </span>
+                  </a>
+                ) : (
+                  <a href={action.href} class="btn btn-secondary">
+                    <span>{action.label} →</span>
+                  </a>
+                )}
+              </div>
+            </div>
+
+            <p class="dock-desc">{platform.description}</p>
+
+            <!-- Compact Specs & Channels Row -->
+            <div class="dock-meta-row">
+              <span class="dock-req">系统要求：{platform.requirements || '待确认'}</span>
+              {platform.secondaryDownload && platform.status === 'available' && (
+                <a
+                  href={platform.secondaryDownload.url}
+                  class="dock-inline-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {platform.secondaryDownload.label}（{platform.secondaryDownload.fileSize}）
+                </a>
+              )}
+              {platform.storeChannels && platform.storeChannels.length > 0 && (
+                <div class="dock-channels">
+                  {platform.storeChannels.map((ch) => (
+                    <span class="dock-channel-pill">
+                      <strong>{ch.name}</strong>：{ch.statusLabel}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <!-- Collapsible Install Tips & SHA-256 -->
+            <div class="dock-panel-bottom">
+              <div class="dock-bottom-links">
+                <a href={platform.guideUrl} class="dock-guide-link">
+                  查看 {platform.name} 完整安装与权限指南 →
+                </a>
+              </div>
+              <details class="dock-drawer">
+                <summary class="dock-drawer-bar">
+                  <span class="dock-drawer-toggle">
+                    <span class="label-closed">展开安装提示{platform.sha256 ? '与 SHA-256 校验' : '与版本说明'}</span>
+                    <span class="label-open">收起安装提示{platform.sha256 ? '与 SHA-256 校验' : '与版本说明'}</span>
+                    <span class="drawer-caret" aria-hidden="true">▾</span>
+                  </span>
+                </summary>
+                <div class="dock-drawer-body">
+                  <ol class="dock-steps">
+                    {platform.installSummary.map((step) => (
+                      <li>{step}</li>
+                    ))}
+                  </ol>
+                  {platform.sha256 && (
+                    <div class="sha-row">
+                      <span class="sha-label">SHA-256</span>
+                      <code class="sha-value" title={platform.sha256}>{platform.sha256}</code>
+                      <button
+                        type="button"
+                        class="sha-copy-btn"
+                        data-copy-sha={platform.sha256}
+                        aria-label={`复制 ${platform.name} SHA-256 校验值`}
+                      >
+                        复制
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </details>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <!-- Subtle Release Meta Strip -->
+    <div class="dock-release-foot">
+      <span>当前公开版本 <code>v{LATEST_RELEASE.latestVersion}</code> · {LATEST_RELEASE.publishedAt}</span>
+      <div class="dock-release-links">
+        <a href={LATEST_RELEASE.checksumsUrl} target="_blank" rel="noopener noreferrer">
+          SHA256SUMS.txt ↗
+        </a>
+        <a href="/changelog">更新日志 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const tabs = document.querySelectorAll('[data-dock-tab]');
+    const panels = document.querySelectorAll('[data-dock-panel]');
+    if (!tabs.length || !panels.length) return;
+
+    const validIds = ['macos', 'windows', 'ios', 'android'];
+
+    const activate = (id) => {
+      if (!validIds.includes(id)) return;
+      tabs.forEach((tab) => {
+        const active = tab.getAttribute('data-dock-tab') === id;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      panels.forEach((panel) => {
+        const active = panel.getAttribute('data-dock-panel') === id;
+        if (active) panel.removeAttribute('hidden');
+        else panel.setAttribute('hidden', '');
+      });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const id = tab.getAttribute('data-dock-tab');
+        if (id) activate(id);
+      });
+    });
+
+    const hashId = window.location.hash.replace('#', '').toLowerCase();
+    if (validIds.includes(hashId)) {
+      activate(hashId);
+    } else {
+      const ua = navigator.userAgent || '';
+      if (/Android/i.test(ua)) activate('android');
+      else if (/iPhone|iPad|iPod/i.test(ua)) activate('ios');
+      else if (/Win/i.test(ua)) activate('windows');
+      else activate('macos');
+    }
+
+    document.querySelectorAll('[data-copy-sha]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const value = btn.getAttribute('data-copy-sha');
+        if (!value || !navigator.clipboard) return;
+        try {
+          await navigator.clipboard.writeText(value);
+          const original = btn.textContent;
+          btn.textContent = '已复制';
+          setTimeout(() => {
+            btn.textContent = original;
+          }, 1800);
+        } catch {
+          // Graceful no-op
+        }
+      });
+    });
+  })();
+</script>
+
+<style>
+  .download-section {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dock-header {
+    margin-bottom: 2rem;
+  }
+
+  .dock-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.4rem;
+    padding: 0.35rem;
+    border-radius: var(--radius-md);
+    background: rgba(29, 29, 31, 0.055);
+    margin-bottom: 1.25rem;
+  }
+
+  .dock-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.55rem 0.85rem;
+    border: none;
+    border-radius: calc(var(--radius-md) - 4px);
+    background: transparent;
+    font-size: 0.92rem;
+    font-weight: 560;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out);
+  }
+
+  .dock-tab:hover {
+    color: var(--ink);
+  }
+
+  .dock-tab.is-active {
+    background: #ffffff;
+    color: var(--ink);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.07);
+  }
+
+  .dock-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .dock-dot--emerald {
+    background: var(--emerald);
+  }
+
+  .dock-dot--amber {
+    background: var(--amber);
+  }
+
+  .dock-dot--slate {
+    background: var(--slate);
+  }
+
+  .dock-dot--muted {
+    background: var(--ink-faint);
+  }
+
+  .dock-panel {
+    padding: clamp(1.5rem, 3.2vw, 2.25rem);
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .dock-panel-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .dock-identity {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .dock-title-group {
+    min-width: 0;
+  }
+
+  .dock-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .dock-title-row h3 {
+    margin: 0;
+    font-size: clamp(1.32rem, 2.4vw, 1.55rem);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .dock-os {
+    margin: 0.25rem 0 0;
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+  }
+
+  .dock-desc {
+    margin: 1.2rem 0 0;
+    font-size: 0.96rem;
+    line-height: 1.72;
+    color: var(--ink-secondary);
+  }
+
+  .dock-meta-row {
+    margin-top: 1.1rem;
+    padding: 0.85rem 1.05rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1.25rem;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+
+  .dock-inline-link {
+    color: var(--accent);
+    font-weight: 520;
+  }
+
+  .dock-inline-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .dock-channels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .dock-channel-pill {
+    padding: 0.22rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background: #ffffff;
+    border: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--ink-secondary);
+  }
+
+  .dock-channel-pill strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .dock-panel-bottom {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .dock-bottom-links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .dock-drawer {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .dock-drawer-bar {
+    list-style: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .dock-drawer-bar::-webkit-details-marker {
+    display: none;
+  }
+
+  .dock-drawer-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.875rem;
+    font-weight: 540;
+    color: var(--accent);
+  }
+
+  .dock-drawer .label-open {
+    display: none;
+  }
+
+  .dock-drawer[open] .label-closed {
+    display: none;
+  }
+
+  .dock-drawer[open] .label-open {
+    display: inline;
+  }
+
+  .dock-drawer[open] .drawer-caret {
+    transform: rotate(180deg);
+  }
+
+  .drawer-caret {
+    display: inline-block;
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .dock-drawer-body {
+    margin-top: 0.85rem;
+    padding: 1rem 1.1rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-paper);
+    border: 1px solid var(--border);
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .dock-steps {
+    margin: 0;
+    padding-left: 1.15rem;
+    font-size: 0.86rem;
+    line-height: 1.68;
+    color: var(--ink-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .sha-row {
+    margin-top: 0.85rem;
+    padding: 0.48rem 0.65rem;
+    border-radius: var(--radius-xs);
+    background: #ffffff;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .sha-label {
+    font-size: 0.72rem;
+    font-weight: 650;
+    color: var(--ink-faint);
+    flex-shrink: 0;
+  }
+
+  .sha-value {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    background: transparent;
+    padding: 0;
+    font-size: 0.76rem;
+    color: var(--ink-secondary);
+  }
+
+  .sha-copy-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--bg-subtle);
+    border-radius: 6px;
+    padding: 0.2rem 0.55rem;
+    font-size: 0.74rem;
+    font-weight: 550;
+    color: var(--ink);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .sha-copy-btn:hover {
+    background: #e9e9ee;
+  }
+
+  .dock-guide-link {
+    font-size: 0.875rem;
+    font-weight: 520;
+    color: var(--ink-secondary);
+    white-space: nowrap;
+  }
+
+  .dock-guide-link:hover {
+    color: var(--ink);
+  }
+
+  .dock-release-foot {
+    margin-top: 1.15rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1.25rem;
+    font-size: 0.82rem;
+    color: var(--ink-faint);
+  }
+
+  .dock-release-links {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+  }
+
+  .dock-release-links a {
+    color: var(--ink-muted);
+  }
+
+  .dock-release-links a:hover {
+    color: var(--accent);
+  }
+
+  @media (max-width: 600px) {
+    .dock-tabs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dock-cta-col,
+    .dock-cta-col .btn {
+      width: 100%;
+    }
+  }
+</style>
