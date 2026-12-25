@@ -5,7 +5,6 @@ import {
   STATUS_META,
   getPlatformAction,
 } from '@data/platforms';
-import { LATEST_RELEASE } from '@data/downloads';
 ---
 
 <section id="download" class="section section-subtle download-section">
@@ -18,25 +17,21 @@ import { LATEST_RELEASE } from '@data/downloads';
       </p>
     </div>
 
-    <!-- Equal 4-Platform Segmented Selector -->
+    <!-- Clean Typography-Only 4-Platform Segmented Selector -->
     <div class="dock-tabs" role="tablist" aria-label="选择下载平台">
-      {PLATFORMS.map((p, idx) => {
-        const st = STATUS_META[p.status];
-        return (
-          <button
-            type="button"
-            role="tab"
-            id={`tab-${p.id}`}
-            aria-controls={`panel-${p.id}`}
-            aria-selected={idx === 0 ? 'true' : 'false'}
-            class:list={['dock-tab', { 'is-active': idx === 0 }]}
-            data-dock-tab={p.id}
-          >
-            <span class={`dock-dot dock-dot--${st.tone}`} aria-hidden="true"></span>
-            <span class="dock-tab-name">{p.name}</span>
-          </button>
-        );
-      })}
+      {PLATFORMS.map((p, idx) => (
+        <button
+          type="button"
+          role="tab"
+          id={`tab-${p.id}`}
+          aria-controls={`panel-${p.id}`}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          class:list={['dock-tab', { 'is-active': idx === 0 }]}
+          data-dock-tab={p.id}
+        >
+          {p.name}
+        </button>
+      ))}
     </div>
 
     <!-- Focused Single-Platform Panels -->
@@ -121,7 +116,7 @@ import { LATEST_RELEASE } from '@data/downloads';
               )}
             </div>
 
-            <!-- Collapsible Install Tips & SHA-256 -->
+            <!-- Collapsible Install Tips (No SHA-256 clutter) -->
             <div class="dock-panel-bottom">
               <div class="dock-bottom-links">
                 <a href={platform.guideUrl} class="dock-guide-link">
@@ -131,8 +126,8 @@ import { LATEST_RELEASE } from '@data/downloads';
               <details class="dock-drawer">
                 <summary class="dock-drawer-bar">
                   <span class="dock-drawer-toggle">
-                    <span class="label-closed">展开安装提示{platform.sha256 ? '与 SHA-256 校验' : '与版本说明'}</span>
-                    <span class="label-open">收起安装提示{platform.sha256 ? '与 SHA-256 校验' : '与版本说明'}</span>
+                    <span class="label-closed">展开安装提示</span>
+                    <span class="label-open">收起安装提示</span>
                     <span class="drawer-caret" aria-hidden="true">▾</span>
                   </span>
                 </summary>
@@ -142,37 +137,12 @@ import { LATEST_RELEASE } from '@data/downloads';
                       <li>{step}</li>
                     ))}
                   </ol>
-                  {platform.sha256 && (
-                    <div class="sha-row">
-                      <span class="sha-label">SHA-256</span>
-                      <code class="sha-value" title={platform.sha256}>{platform.sha256}</code>
-                      <button
-                        type="button"
-                        class="sha-copy-btn"
-                        data-copy-sha={platform.sha256}
-                        aria-label={`复制 ${platform.name} SHA-256 校验值`}
-                      >
-                        复制
-                      </button>
-                    </div>
-                  )}
                 </div>
               </details>
             </div>
           </article>
         );
       })}
-    </div>
-
-    <!-- Subtle Release Meta Strip -->
-    <div class="dock-release-foot">
-      <span>当前公开版本 <code>v{LATEST_RELEASE.latestVersion}</code> · {LATEST_RELEASE.publishedAt}</span>
-      <div class="dock-release-links">
-        <a href={LATEST_RELEASE.checksumsUrl} target="_blank" rel="noopener noreferrer">
-          SHA256SUMS.txt ↗
-        </a>
-        <a href="/changelog">更新日志 →</a>
-      </div>
     </div>
   </div>
 </section>
@@ -216,23 +186,6 @@ import { LATEST_RELEASE } from '@data/downloads';
       else if (/Win/i.test(ua)) activate('windows');
       else activate('macos');
     }
-
-    document.querySelectorAll('[data-copy-sha]').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const value = btn.getAttribute('data-copy-sha');
-        if (!value || !navigator.clipboard) return;
-        try {
-          await navigator.clipboard.writeText(value);
-          const original = btn.textContent;
-          btn.textContent = '已复制';
-          setTimeout(() => {
-            btn.textContent = original;
-          }, 1800);
-        } catch {
-          // Graceful no-op
-        }
-      });
-    });
   })();
 </script>
 
@@ -260,7 +213,6 @@ import { LATEST_RELEASE } from '@data/downloads';
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
     min-height: 44px;
     padding: 0.55rem 0.85rem;
     border: none;
@@ -284,29 +236,6 @@ import { LATEST_RELEASE } from '@data/downloads';
     background: #ffffff;
     color: var(--ink);
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.07);
-  }
-
-  .dock-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  .dock-dot--emerald {
-    background: var(--emerald);
-  }
-
-  .dock-dot--amber {
-    background: var(--amber);
-  }
-
-  .dock-dot--slate {
-    background: var(--slate);
-  }
-
-  .dock-dot--muted {
-    background: var(--ink-faint);
   }
 
   .dock-panel {
@@ -469,72 +398,21 @@ import { LATEST_RELEASE } from '@data/downloads';
 
   .dock-drawer-body {
     margin-top: 0.85rem;
-    padding: 1rem 1.1rem;
+    padding: 1rem 1.15rem;
     border-radius: var(--radius-sm);
     background: var(--bg-paper);
     border: 1px solid var(--border);
-    min-width: 0;
-    overflow: hidden;
   }
 
   .dock-steps {
     margin: 0;
     padding-left: 1.15rem;
-    font-size: 0.86rem;
-    line-height: 1.68;
+    font-size: 0.88rem;
+    line-height: 1.72;
     color: var(--ink-secondary);
     display: flex;
     flex-direction: column;
-    gap: 0.3rem;
-  }
-
-  .sha-row {
-    margin-top: 0.85rem;
-    padding: 0.48rem 0.65rem;
-    border-radius: var(--radius-xs);
-    background: #ffffff;
-    border: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    min-width: 0;
-    max-width: 100%;
-    overflow: hidden;
-  }
-
-  .sha-label {
-    font-size: 0.72rem;
-    font-weight: 650;
-    color: var(--ink-faint);
-    flex-shrink: 0;
-  }
-
-  .sha-value {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    background: transparent;
-    padding: 0;
-    font-size: 0.76rem;
-    color: var(--ink-secondary);
-  }
-
-  .sha-copy-btn {
-    border: 1px solid var(--border-strong);
-    background: var(--bg-subtle);
-    border-radius: 6px;
-    padding: 0.2rem 0.55rem;
-    font-size: 0.74rem;
-    font-weight: 550;
-    color: var(--ink);
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-
-  .sha-copy-btn:hover {
-    background: #e9e9ee;
+    gap: 0.35rem;
   }
 
   .dock-guide-link {
@@ -546,31 +424,6 @@ import { LATEST_RELEASE } from '@data/downloads';
 
   .dock-guide-link:hover {
     color: var(--ink);
-  }
-
-  .dock-release-foot {
-    margin-top: 1.15rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.6rem 1.25rem;
-    font-size: 0.82rem;
-    color: var(--ink-faint);
-  }
-
-  .dock-release-links {
-    display: flex;
-    align-items: center;
-    gap: 1.1rem;
-  }
-
-  .dock-release-links a {
-    color: var(--ink-muted);
-  }
-
-  .dock-release-links a:hover {
-    color: var(--accent);
   }
 
   @media (max-width: 600px) {

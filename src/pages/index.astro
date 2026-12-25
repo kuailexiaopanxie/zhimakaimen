@@ -7,38 +7,41 @@ import { LATEST_RELEASE } from '@data/downloads';
 
 const pillars = [
   {
-    index: '01 · 跨平台',
-    title: '一部手机，同守多台电脑',
-    body: '无需绑定同一厂商生态或云端账号。一部 iPhone 或 Android「芝麻」手机，可同时绑定并守护多台 MacBook 与 Windows 笔记本。',
+    num: '01',
+    label: '跨平台协同',
+    title: '一部手机，管多台电脑',
+    body: '不用登录任何账号，也不挑品牌系统。带着你的 iPhone 或安卓手机，就能同时守护 MacBook 和 Windows 笔记本。',
   },
   {
-    index: '02 · 纯本地加密',
-    title: '扫码认主，零云端中转',
-    body: '180 秒限时光学二维码现场交换 32 字节本地共享密钥，配合动态心跳与 HMAC-SHA256 防重放签名，凭据严格保存在本机安全存储。',
+    num: '02',
+    label: '本地安全加密',
+    title: '扫码即连，数据留在本机',
+    body: '打开手机扫一下电脑二维码就能配对。密码与连接密钥只保存在你自己的设备里，不上传云端，更安心。',
   },
   {
-    index: '03 · 不打扰',
-    title: '懂专注，更懂笔记本续航',
-    body: '打字操作、视频会议与全屏演示期间绝不误锁，未接外屏合盖即释放电源锁正常休眠，内置近/中/远三档预设与两步实景标定。',
+    num: '03',
+    label: '聪明不打扰',
+    title: '懂你忙碌，也懂省电',
+    body: '正在打字、开会或全屏看视频时绝不误锁；合上电脑盖照常休眠不发烫，还能按你的使用空间自由微调感应距离。',
   },
 ];
 
 const faqs = [
   {
     q: '需要注册账号或联网才能使用吗？',
-    a: '不需要。设备认主通过现场 180 秒限时二维码直接交换 32 字节本地共享密钥，日常守护仅通过低功耗蓝牙在设备间近场加密通信，无需云端中转。',
+    a: '不需要。打开手机扫描电脑二维码即可现场完成本地加密配对，日常通过低功耗蓝牙直接连接，不依赖云端中转。',
   },
   {
     q: '一台手机可以同时守护 MacBook 和 Windows 吗？',
-    a: '可以。无论使用 Android 还是 iOS 伴侣端「芝麻」，都可以随时添加并同时守护多台不同系统的电脑，并支持在手机端一键远程锁屏或开门。',
+    a: '可以。无论使用 Android 还是 iOS 伴侣端「芝麻」，都可以随时添加并同时守护多台不同系统的电脑，也支持在手机端一键远程锁屏或开门。',
   },
   {
     q: 'Windows 便携模式 B 和全自动模式 A 有什么区别？',
-    a: '同一个安装包已同时内置两种模式，随时可切换。模式 B 无需管理员权限，双击即用，离开自动锁屏熄屏、走近自动亮屏；模式 A 通过原生锁屏解锁插件实现走近直接解锁进入桌面。',
+    a: '同一个安装包已同时内置两种模式，随时可切换。模式 B 无需管理员权限，双击即用，离开自动锁屏熄屏、走近自动亮屏；模式 A 支持走近直接解锁进入桌面。',
   },
   {
-    q: '蓝牙感应会不会误触发？iOS 版何时上架商店？',
-    a: '客户端内置中值 + 卡尔曼滤波、回差死区、键鼠活跃防误锁与手动锁屏冷却保护，且提供两步实景标定以适应真实工位环境。iOS App Store 与 TestFlight 渠道正在筹备中，目前可通过公开源码在 Xcode 真机体验。',
+    q: '蓝牙感应会不会误触发？iOS 版目前如何体验？',
+    a: '客户端内置多重信号防抖、打字防误锁与手动锁屏保护，还可按你的使用空间微调距离。iOS App Store 与 TestFlight 渠道正在筹备中，现阶段可通过公开源码在 Xcode 真机体验。',
   },
 ];
 
@@ -69,7 +72,10 @@ const structuredData = {
       <div class="grid-3 pillars-grid">
         {pillars.map((item) => (
           <article class="pillar-item">
-            <span class="pillar-index">{item.index}</span>
+            <div class="pillar-kicker">
+              <span class="pillar-num">{item.num}</span>
+              <span class="pillar-label">{item.label}</span>
+            </div>
             <h2 class="pillar-title">{item.title}</h2>
             <p class="pillar-body">{item.body}</p>
           </article>
@@ -107,34 +113,48 @@ const structuredData = {
 <style>
   .pillars-section {
     border-top: 1px solid var(--border);
-    padding-block: clamp(3.5rem, 6.5vw, 5.25rem);
+    padding-block: clamp(4rem, 7vw, 5.75rem);
   }
 
   .pillars-grid {
-    gap: clamp(1.75rem, 3.5vw, 3rem);
+    gap: clamp(2rem, 3.8vw, 3.25rem);
   }
 
-  .pillar-index {
-    display: inline-block;
+  .pillar-kicker {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .pillar-num {
     font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-size: 1.55rem;
+    font-weight: 660;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+  }
+
+  .pillar-label {
+    font-size: 0.92rem;
     font-weight: 620;
     color: var(--accent);
-    margin-bottom: 0.75rem;
   }
 
   .pillar-title {
     margin: 0;
-    font-size: 1.22rem;
-    font-weight: 650;
-    letter-spacing: -0.02em;
+    font-size: clamp(1.38rem, 2.2vw, 1.55rem);
+    font-weight: 660;
+    line-height: 1.28;
+    letter-spacing: -0.024em;
     color: var(--ink);
   }
 
   .pillar-body {
-    margin: 0.65rem 0 0;
-    font-size: 0.935rem;
-    line-height: 1.74;
+    margin: 0.8rem 0 0;
+    font-size: 0.945rem;
+    line-height: 1.76;
     color: var(--ink-muted);
   }
 
