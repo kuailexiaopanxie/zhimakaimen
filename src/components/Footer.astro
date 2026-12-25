@@ -2,7 +2,9 @@
 import BrandMark from './BrandMark.astro';
 import { SITE } from '@data/site';
 import { FOOTER_LINKS } from '@data/navigation';
-import { LATEST_RELEASE } from '@data/downloads';
+import { getLatestReleaseOverview } from '@data/downloads';
+
+const latestRelease = await getLatestReleaseOverview();
 ---
 
 <footer class="site-footer">
@@ -26,7 +28,7 @@ import { LATEST_RELEASE } from '@data/downloads';
           rel={item.external ? 'noopener noreferrer' : undefined}
         >
           {item.label === '更新日志'
-            ? `更新日志 (v${LATEST_RELEASE.latestVersion})`
+            ? `更新日志 (v${latestRelease.latestVersion})`
             : item.external
               ? `${item.label} ↗`
               : item.label}

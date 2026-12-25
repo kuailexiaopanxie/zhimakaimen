@@ -1,6 +1,8 @@
 ---
 import { SITE } from '@data/site';
-import { LATEST_RELEASE } from '@data/downloads';
+import { getLatestReleaseOverview } from '@data/downloads';
+
+const latestRelease = await getLatestReleaseOverview();
 ---
 
 <section class="hero">
@@ -16,7 +18,7 @@ import { LATEST_RELEASE } from '@data/downloads';
       <div class="hero-actions">
         <a href="#download" class="btn btn-primary btn-lg" data-hero-primary-cta>
           <span data-hero-cta-text>免费下载</span>
-          <span class="hero-ver" data-hero-cta-ver>v{LATEST_RELEASE.latestVersion}</span>
+          <span class="hero-ver" data-hero-cta-ver>v{latestRelease.latestVersion}</span>
         </a>
         <a href="#download" class="btn btn-secondary btn-lg">
           <span>全部 4 个平台 ↓</span>

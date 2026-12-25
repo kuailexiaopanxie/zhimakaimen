@@ -1,10 +1,12 @@
 ---
 import BrandMark from './BrandMark.astro';
 import {
-  PLATFORMS,
+  getSyncedPlatforms,
   STATUS_META,
   getPlatformAction,
 } from '@data/platforms';
+
+const platforms = await getSyncedPlatforms();
 ---
 
 <section id="download" class="section section-subtle download-section">
@@ -19,7 +21,7 @@ import {
 
     <!-- Clean Typography-Only 4-Platform Segmented Selector -->
     <div class="dock-tabs" role="tablist" aria-label="选择下载平台">
-      {PLATFORMS.map((p, idx) => (
+      {platforms.map((p, idx) => (
         <button
           type="button"
           role="tab"
@@ -36,7 +38,7 @@ import {
 
     <!-- Focused Single-Platform Panels -->
     <div class="dock-panels">
-      {PLATFORMS.map((platform, idx) => {
+      {platforms.map((platform, idx) => {
         const st = STATUS_META[platform.status];
         const action = getPlatformAction(platform);
         return (

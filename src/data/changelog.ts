@@ -1,4 +1,5 @@
 import type { PlatformId } from './platforms';
+import { getLiveReleaseSnapshot, mergeChangelogWithLiveReleases } from './releases';
 
 export interface ChangelogEntry {
   version: string;
@@ -17,6 +18,27 @@ export interface ChangelogEntry {
  * 若清空本数组，更新日志页面会自动展示「暂无正式更新」。
  */
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '1.0.10',
+    date: '2026-12-25',
+    platforms: ['ios', 'android', 'macos', 'windows'],
+    summary: '桌面端重启后，iOS 与 Android 手机端自动恢复蓝牙订阅连接。',
+    releaseUrl: 'https://github.com/kuailexiaopanxie/Suo/releases/tag/v1.0.10',
+    fixed: [
+      '修复桌面端退出重启后，手机伴侣端蓝牙 GATT 订阅未自动恢复的问题（同时覆盖 iOS 与 Android）',
+    ],
+  },
+  {
+    version: '1.0.9',
+    date: '2026-12-24',
+    platforms: ['windows'],
+    summary: '修复 Windows 模式 A 锁屏插件全自动解锁与多实例通信桥接问题。',
+    releaseUrl: 'https://github.com/kuailexiaopanxie/Suo/releases/tag/v1.0.9',
+    fixed: [
+      '修复 Windows 锁屏插件（CredentialProvider）在模式 A 下自动解锁异常的问题',
+      '修复 Windows 端多实例命名管道桥接通信稳定性问题',
+    ],
+  },
   {
     version: '1.0.8',
     date: '2026-12-24',
@@ -132,3 +154,12 @@ export const CHANGELOG: ChangelogEntry[] = [
     ],
   },
 ];
+
+/**
+ * 构建期将 Suo 仓库真实 GitHub Releases 与本地中文精选日志自动合并，
+ * 后续发布任意新版本（如 v1.0.11+）均会自动出现在更新日志页。
+ */
+export async function getSyncedChangelog(): Promise<ChangelogEntry[]> {
+  const live = await getLiveReleaseSnapshot();
+  return mergeChangelogWithLiveReleases(CHANGELOG, live);
+}

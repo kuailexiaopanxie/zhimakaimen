@@ -1,3 +1,5 @@
+import { getLiveReleaseSnapshot } from './releases';
+
 export type PlatformId = 'macos' | 'windows' | 'ios' | 'android';
 
 export type PlatformStatus =
@@ -304,4 +306,62 @@ export function getPlatformById(id: PlatformId): Platform {
     throw new Error(`Unknown platform id: ${id}`);
   }
   return found;
+}
+
+/**
+ * 构建期自动同步各平台最新版本、真实下载直链与文件体积。
+ * 平台发布状态（例如 iOS 仍处于 testing）继续由 PLATFORMS 显式掌控，绝不自动误发布。
+ */
+export async function getSyncedPlatforms(): Promise<Platform[]> {
+  const live = await getLiveReleaseSnapshot();
+
+  return PLATFORMS.map((platform) => {
+    if (platform.status !== 'available') {
+      return platform;
+    }
+
+    if (platform.id === 'macos') {
+      return {
+        ...platform,
+        version: live.version,
+        releaseDate: live.publishedAt,
+        downloadUrl: live.assets.macosDmg?.url || platform.downloadUrl,
+        fileSize: live.assets.macosDmg?.fileSize || platform.fileSize,
+        secondaryDownload: live.assets.macosZip
+          ? {
+              label: '下载 ZIP 压缩包',
+              url: live.assets.macosZip.url,
+              format: '.zip',
+              fileSize: live.assets.macosZip.fileSize,
+            }
+          : platform.secondaryDownload,
+      };
+    }
+
+    if (platform.id === 'windows') {
+      return {
+        ...platform,
+        version: live.version,
+        releaseDate: live.publishedAt,
+        downloadUrl: live.assets.windowsZip?.url || platform.downloadUrl,
+        fileSize: live.assets.windowsZip?.fileSize || platform.fileSize,
+      };
+    }
+
+    if (platform.id === 'android') {
+      return {
+        ...platform,
+        version: live.version,
+        releaseDate: live.publishedAt,
+        downloadUrl: live.assets.androidApk?.url || platform.downloadUrl,
+        fileSize: live.assets.androidApk?.fileSize || platform.fileSize,
+        storeChannels: [
+          { name: 'Google Play', statusLabel: '即将推出' },
+          { name: '直接安装包 (.apk)', statusLabel: `已发布 v${live.version}` },
+        ],
+      };
+    }
+
+    return platform;
+  });
 }

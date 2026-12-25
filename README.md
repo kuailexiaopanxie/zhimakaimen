@@ -37,6 +37,6 @@ npm run preview  # 预览生产构建产物
 ## 日常内容维护指南
 
 - **修改首页文案或启用联系邮箱**：编辑 [`src/data/site.ts`](src/data/site.ts)（将 `contactEmail` 设为真实邮箱后，页脚与隐私页自动展示）。
-- **更新平台状态、版本或下载链接（含切换至 R2）**：编辑 [`src/data/platforms.ts`](src/data/platforms.ts) 与 [`src/data/downloads.ts`](src/data/downloads.ts)，支持 `'available' | 'testing' | 'coming-soon' | 'unavailable'`；下载地址为空时不会生成假链接。
-- **添加更新日志**：在 [`src/data/changelog.ts`](src/data/changelog.ts) 的 `CHANGELOG` 数组顶部插入新版本记录。
+- **版本号、下载链接与更新日志自动同步**：官网在每次 Astro 构建时通过 [`src/data/releases.ts`](src/data/releases.ts) 自动从 `kuailexiaopanxie/Suo` 的 GitHub Releases 拉取最新版本号、真实安装包大小、下载直链与更新日志（含本地兜底快照防构建失败）。当 `Suo` 仓库发布新 Tag 后，其 GitHub Actions 会自动调用 Cloudflare Deploy Hook 触发官网重建上线，无需手工修改版本号。
+- **修改平台发布状态（例如 iOS 正式上架）**：编辑 [`src/data/platforms.ts`](src/data/platforms.ts) 中的 `status` 与 `storeUrl`，状态切换仍由人工显式控制。
 - **重新部署网站**：推送代码至 GitHub `main` 分支即可自动触发 Cloudflare 构建上线（配置文件见 [`wrangler.jsonc`](wrangler.jsonc)）。

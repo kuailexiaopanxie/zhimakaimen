@@ -3,7 +3,9 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import Hero from '@components/Hero.astro';
 import DownloadDock from '@components/DownloadDock.astro';
 import { SITE } from '@data/site';
-import { LATEST_RELEASE } from '@data/downloads';
+import { getLatestReleaseOverview } from '@data/downloads';
+
+const latestRelease = await getLatestReleaseOverview();
 
 const pillars = [
   {
@@ -52,7 +54,7 @@ const structuredData = {
   alternateName: 'ZhimaKaimen',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'macOS, Windows, iOS, Android',
-  softwareVersion: LATEST_RELEASE.latestVersion,
+  softwareVersion: latestRelease.latestVersion,
   url: SITE.siteUrl,
   description: SITE.defaultDescription,
 };

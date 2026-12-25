@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { CHANGELOG } from '@data/changelog';
+import { getSyncedChangelog } from '@data/changelog';
 import { PLATFORMS, type PlatformId } from '@data/platforms';
+
+const changelogEntries = await getSyncedChangelog();
 
 const platformNames: Record<PlatformId, string> = {
   macos: 'macOS',
@@ -40,14 +42,14 @@ const platformNames: Record<PlatformId, string> = {
 
   <section class="section">
     <div class="container-narrow">
-      {CHANGELOG.length === 0 ? (
+      {changelogEntries.length === 0 ? (
         <div class="card empty-state">
           <h2>暂无正式更新</h2>
           <p>当首个正式版本发布后，版本号、发布时间及对应平台变更说明将按时间倒序在此呈现。</p>
         </div>
       ) : (
         <div class="timeline" data-changelog-list>
-          {CHANGELOG.map((entry) => (
+          {changelogEntries.map((entry) => (
             <article
               class="card release-entry"
               data-platforms={entry.platforms.join(',')}
