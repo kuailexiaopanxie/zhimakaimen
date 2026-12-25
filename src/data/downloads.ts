@@ -12,7 +12,7 @@ export interface ReleaseOverview {
 }
 
 export const LATEST_RELEASE: ReleaseOverview = {
-  latestVersion: '1.0.10',
+  latestVersion: '1.0.15',
   publishedAt: '2026-12-25',
   checksumsUrl:
     'https://github.com/kuailexiaopanxie/Suo/releases/latest/download/SHA256SUMS.txt',

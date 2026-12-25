@@ -19,6 +19,59 @@ export interface ChangelogEntry {
  */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.0.15',
+    date: '2026-12-25',
+    platforms: ['ios', 'android', 'macos', 'windows'],
+    summary: '提升手机端蓝牙信号采样与加密应答的稳定性，避免延迟回调干扰测距。',
+    releaseUrl: 'https://github.com/kuailexiaopanxie/Suo/releases/tag/v1.0.15',
+    fixed: [
+      '修复手机端信号采集窗口结束后偶发延迟回调造成的测距波动',
+      '强化单次加密挑战应答防重机制，提升日常连接可靠性',
+    ],
+  },
+  {
+    version: '1.0.14',
+    date: '2026-12-25',
+    platforms: ['macos', 'windows', 'ios', 'android'],
+    summary: '优化高频感应模式下的蓝牙心跳调度，解决离开与靠近过程中的偶发卡顿。',
+    releaseUrl: 'https://github.com/kuailexiaopanxie/Suo/releases/tag/v1.0.14',
+    fixed: [
+      '修复高频感应模式下的多点采样阻塞与心跳等待卡顿，离开锁屏与靠近唤醒更跟手',
+    ],
+  },
+  {
+    version: '1.0.13',
+    date: '2026-12-25',
+    platforms: ['macos', 'windows', 'ios', 'android'],
+    summary: '升级蓝牙距离感应与实景标定算法，进一步提升离开与靠近判断的准确度。',
+    releaseUrl: 'https://github.com/kuailexiaopanxie/Suo/releases/tag/v1.0.13',
+    added: [
+      '新增多通道连续采样与手机静止/移动姿态融合判断，减少静止放置时的信号抖动',
+      '升级两点实景标定的空间信号拟合能力，更好适配不同大小的使用空间',
+    ],
+  },
+  {
+    version: '1.0.12',
+    date: '2026-12-25',
+    platforms: ['macos', 'windows', 'ios', 'android'],
+    summary: '强化多设备蓝牙配对隔离与身份校验机制，提升并发守护安全性。',
+    releaseUrl: 'https://github.com/kuailexiaopanxie/Suo/releases/tag/v1.0.12',
+    fixed: [
+      '隔离已失效的旧配对手机记录，增强电脑身份核验与每次连接刷新加密挑战值',
+    ],
+  },
+  {
+    version: '1.0.11',
+    date: '2026-12-25',
+    platforms: ['android', 'macos', 'windows'],
+    summary: '修复部分安卓机型扫码兼容性问题，并统一多端设备提示文案。',
+    releaseUrl: 'https://github.com/kuailexiaopanxie/Suo/releases/tag/v1.0.11',
+    fixed: [
+      '修复小米等安卓机型扫码时因相机画面行距填充导致的识别异常',
+      '将部分提示文案中的设备称呼统一优化为更通用的「手机」',
+    ],
+  },
+  {
     version: '1.0.10',
     date: '2026-12-25',
     platforms: ['ios', 'android', 'macos', 'windows'],

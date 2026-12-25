@@ -58,13 +58,13 @@ export interface LiveReleaseSnapshot {
  * 兜底快照（仅在构建时 GitHub API 临时不可达或限流时启用，确保构建永不失败）。
  */
 const FALLBACK_SNAPSHOT: LiveReleaseSnapshot = {
-  version: '1.0.10',
-  tag: 'v1.0.10',
+  version: '1.0.15',
+  tag: 'v1.0.15',
   publishedAt: '2026-12-25',
-  releasePageUrl: `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/tag/v1.0.10`,
+  releasePageUrl: `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/tag/v1.0.15`,
   checksumsUrl: `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest/download/SHA256SUMS.txt`,
   manifestUrl: `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest/download/update-manifest.json`,
-  notes: '移动端在桌面端重启后自动恢复蓝牙 GATT 订阅连接（iOS & Android）',
+  notes: '提升手机端蓝牙信号采样与加密应答的稳定性。',
   assets: {
     macosDmg: {
       url: `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest/download/OpenSesame-macOS-arm64.dmg`,
@@ -215,6 +215,49 @@ async function loadReleaseSnapshot(): Promise<LiveReleaseSnapshot> {
   };
 }
 
+function buildFriendlyChineseSummary(rawNote: string): {
+  summary: string;
+  kind: 'added' | 'improved' | 'fixed';
+} {
+  const trimmed = rawNote.trim();
+  const isFeat = /^feat(\(|:)/i.test(trimmed);
+  const isFix = /^fix(\(|:)/i.test(trimmed);
+  const kind: 'added' | 'improved' | 'fixed' = isFeat ? 'added' : isFix ? 'fixed' : 'improved';
+
+  // 若原始 Tag 说明本身含中文，直接展示清理前缀后的中文说明
+  if (/[\u4e00-\u9fff]/.test(trimmed)) {
+    const clean = trimmed.replace(/^(feat|fix|chore|refactor|perf|ci|docs)(\([^)]+\))?:\s*/i, '');
+    return { summary: clean, kind };
+  }
+
+  // 若原始说明是纯英文开发 Commit，自动映射为通俗友好的中文摘要，避免英文术语直接暴露给普通用户
+  const scopeMatch = trimmed.match(/^[a-z]+\(([^)]+)\):/i);
+  const scope = (scopeMatch?.[1] || '').toLowerCase();
+
+  const scopeLabels: Record<string, string> = {
+    ble: '蓝牙近场感应与连接',
+    mobile: '手机伴侣端',
+    android: 'Android 端',
+    ios: 'iOS 端',
+    macos: 'macOS 端',
+    mac: 'macOS 端',
+    windows: 'Windows 端',
+    win: 'Windows 端',
+    ui: '界面与交互',
+    updater: '应用内更新',
+    security: '安全防护',
+  };
+
+  const subject = scopeLabels[scope] || '跨平台';
+  if (isFeat) {
+    return { summary: `${subject}新增能力与使用体验升级。`, kind };
+  }
+  if (isFix) {
+    return { summary: `${subject}问题修复与连接稳定性优化。`, kind };
+  }
+  return { summary: `${subject}细节打磨与稳定性优化。`, kind };
+}
+
 /**
  * 将动态拉取到的 GitHub Releases 与本地精选中文日志合并，
  * 确保任意未来新发版本无需修改官网代码即可自动出现在 /changelog。
@@ -248,18 +291,18 @@ export function mergeChangelogWithLiveReleases(
       continue;
     }
 
-    const note = snapshot.manifestNotesByTag[rel.tag_name] || '跨平台同步更新与稳定性优化。';
-    const isFix = /^fix(\(|:)/i.test(note);
-    const isFeat = /^feat(\(|:)/i.test(note);
-    const cleanNote = note.replace(/^(feat|fix|chore|refactor|perf)(\([^)]+\))?:\s*/i, '');
+    const rawNote = snapshot.manifestNotesByTag[rel.tag_name] || '';
+    const { summary } = rawNote
+      ? buildFriendlyChineseSummary(rawNote)
+      : { summary: '跨平台同步更新与稳定性优化。' };
 
+    // 仅展示简洁中文摘要，避免把同一句话重复渲染成标题+列表两遍
     merged.push({
       version: ver,
       date: (rel.published_at || snapshot.publishedAt).slice(0, 10),
       platforms: detectPlatformsFromAssets(rel.assets),
-      summary: cleanNote,
+      summary,
       releaseUrl: rel.html_url,
-      ...(isFeat ? { added: [cleanNote] } : isFix ? { fixed: [cleanNote] } : { improved: [cleanNote] }),
     });
   }
 
