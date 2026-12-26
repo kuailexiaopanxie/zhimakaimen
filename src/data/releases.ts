@@ -46,7 +46,7 @@ export interface LiveReleaseSnapshot {
   assets: {
     macosDmg?: AssetSnapshot;
     macosZip?: AssetSnapshot;
-    windowsZip?: AssetSnapshot;
+    windowsInstaller?: AssetSnapshot;
     androidApk?: AssetSnapshot;
   };
   allReleases: GitHubRelease[];
@@ -58,29 +58,29 @@ export interface LiveReleaseSnapshot {
  * 兜底快照（仅在构建时 GitHub API 临时不可达或限流时启用，确保构建永不失败）。
  */
 const FALLBACK_SNAPSHOT: LiveReleaseSnapshot = {
-  version: '1.0.15',
-  tag: 'v1.0.15',
-  publishedAt: '2026-12-25',
-  releasePageUrl: `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/tag/v1.0.15`,
+  version: '1.0.16',
+  tag: 'v1.0.16',
+  publishedAt: '2026-12-26',
+  releasePageUrl: `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/tag/v1.0.16`,
   checksumsUrl: `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest/download/SHA256SUMS.txt`,
   manifestUrl: `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest/download/update-manifest.json`,
-  notes: '提升手机端蓝牙信号采样与加密应答的稳定性。',
+  notes: '新增 Windows 图形化安装向导（Inno Setup），支持手机端小 MTU 自动分片写入及 macOS 蓝牙广播自愈',
   assets: {
     macosDmg: {
       url: `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest/download/OpenSesame-macOS-arm64.dmg`,
-      fileSize: '1.27 MB',
+      fileSize: '1.24 MB',
     },
     macosZip: {
       url: `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest/download/OpenSesame-macOS-arm64.zip`,
-      fileSize: '0.83 MB',
+      fileSize: '0.82 MB',
     },
-    windowsZip: {
-      url: `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest/download/OpenSesame-Windows-x64.zip`,
-      fileSize: '108.9 MB',
+    windowsInstaller: {
+      url: `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest/download/OpenSesame-Setup-x64.exe`,
+      fileSize: '102.4 MB',
     },
     androidApk: {
       url: `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest/download/OpenSesame-Android.apk`,
-      fileSize: '45.0 MB',
+      fileSize: '43.0 MB',
     },
   },
   allReleases: [],
@@ -108,7 +108,7 @@ function detectPlatformsFromAssets(assets: GitHubAsset[]): PlatformId[] {
   const set = new Set<PlatformId>();
   for (const asset of assets) {
     if (/macOS/i.test(asset.name)) set.add('macos');
-    if (/Windows/i.test(asset.name)) set.add('windows');
+    if (/Windows|Setup-x64\.exe|\.exe$/i.test(asset.name)) set.add('windows');
     if (/Android/i.test(asset.name)) set.add('android');
     if (/iOS/i.test(asset.name)) set.add('ios');
   }
@@ -186,7 +186,9 @@ async function loadReleaseSnapshot(): Promise<LiveReleaseSnapshot> {
 
   const macosDmg = findAsset(latest.assets, 'OpenSesame-macOS-arm64.dmg');
   const macosZip = findAsset(latest.assets, 'OpenSesame-macOS-arm64.zip');
-  const windowsZip = findAsset(latest.assets, 'OpenSesame-Windows-x64.zip');
+  const windowsInstaller =
+    findAsset(latest.assets, 'OpenSesame-Setup-x64.exe') ||
+    findAsset(latest.assets, 'OpenSesame-Windows-x64.zip');
   const androidApk = findAsset(latest.assets, 'OpenSesame-Android.apk');
   const checksumsAsset = latest.assets.find((a) => a.name === 'SHA256SUMS.txt');
   const manifestAsset = latest.assets.find((a) => a.name === 'update-manifest.json');
@@ -206,7 +208,7 @@ async function loadReleaseSnapshot(): Promise<LiveReleaseSnapshot> {
     assets: {
       macosDmg: macosDmg || FALLBACK_SNAPSHOT.assets.macosDmg,
       macosZip: macosZip || FALLBACK_SNAPSHOT.assets.macosZip,
-      windowsZip: windowsZip || FALLBACK_SNAPSHOT.assets.windowsZip,
+      windowsInstaller: windowsInstaller || FALLBACK_SNAPSHOT.assets.windowsInstaller,
       androidApk: androidApk || FALLBACK_SNAPSHOT.assets.androidApk,
     },
     allReleases: published,

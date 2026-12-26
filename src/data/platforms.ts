@@ -199,28 +199,28 @@ export const PLATFORMS: Platform[] = [
     appRole: '电脑守护端 · 托盘与系统服务',
     appBadge: 'door',
     status: 'available',
-    version: '1.0.8',
-    releaseDate: '2026-12-24',
+    version: '1.0.16',
+    releaseDate: '2026-12-26',
     downloadUrl:
-      'https://github.com/kuailexiaopanxie/Suo/releases/download/v1.0.8/OpenSesame-Windows-x64.zip',
-    downloadLabel: '下载 Windows 压缩包',
-    packageFormat: '.zip（一包内置模式 B 与模式 A）',
-    fileSize: '108.9 MB',
-    sha256: '9abcda6fcc4a38fdee462191b2b4a5920a0134575471f3461e284d5fdbe9c510',
+      'https://github.com/kuailexiaopanxie/Suo/releases/download/v1.0.16/OpenSesame-Setup-x64.exe',
+    downloadLabel: '下载 Windows 安装包',
+    packageFormat: '.exe 图形化安装向导（含模式 B 与模式 A）',
+    fileSize: '102.4 MB',
+    sha256: '9e2c5152eae711060498cec3c606c2ea2e1739a1aa4db8ae17306efcfef2d92f',
     guideUrl: '/guide#windows',
     requirements:
       'Windows 10（Build 19041+）或 Windows 11 64 位，支持 BLE 外设角色的蓝牙 4.0+ 适配器',
     description:
-      '专为 Windows 笔记本与台式机打造，一包同时提供免管理员便携模式与原生锁屏插件全自动模式，随时按需切换。',
+      '专为 Windows 笔记本与台式机打造，标准图形化安装向导，内置轻量守护模式 B 与全自动解锁模式 A，随时按需切换。',
     highlights: [
-      '模式 B 免管理员开箱即用，支持离席锁屏熄屏与靠近亮屏',
-      '模式 A 提供 Session 0 后台服务与原生 C++ 锁屏解锁插件',
+      '标准 .exe 安装向导，支持快捷方式创建与系统「已安装的应用」一键卸载',
+      '模式 B 轻量开箱即用，模式 A 提供原生锁屏插件走近自动解锁',
       '支持合盖防放包发热、会议/全屏暂缓保护与 DPAPI 本机加密存储',
     ],
     installSummary: [
-      '解压 OpenSesame-Windows-x64.zip 至常用目录',
-      '免管理员体验直接双击 SesameApp.exe；如需全自动解锁运行 Install-ModeA-Admin.bat',
-      '在系统托盘打开「扫码配对与设置」，使用手机伴侣端扫码完成绑定',
+      '下载并双击运行 OpenSesame-Setup-x64.exe，按安装向导完成安装',
+      '向导内直接选择模式 B（轻量守护）或模式 A（全自动无感解锁）',
+      '在系统托盘打开「扫码配对与设置」，使用手机伴侣端扫码即可完成绑定',
     ],
     releaseNotes:
       '同步升级托盘精简底栏工具栏，保持与 macOS、Android、iOS 统一加密协议与热更新体验。',
@@ -343,8 +343,8 @@ export async function getSyncedPlatforms(): Promise<Platform[]> {
         ...platform,
         version: live.version,
         releaseDate: live.publishedAt,
-        downloadUrl: live.assets.windowsZip?.url || platform.downloadUrl,
-        fileSize: live.assets.windowsZip?.fileSize || platform.fileSize,
+        downloadUrl: live.assets.windowsInstaller?.url || platform.downloadUrl,
+        fileSize: live.assets.windowsInstaller?.fileSize || platform.fileSize,
       };
     }
 
